@@ -24,6 +24,8 @@ npm run typecheck  # TypeScript only
 | Reusable UI | `components/ui/` |
 | Case-study blocks (`Figure`, `Callout`, `Outcome`…) | `components/case-study/blocks.tsx` |
 | Images | `public/` |
+| Portrait | `public/portrait.jpg` |
+| Animated 3D backdrop (canvas, no dependencies) | `components/visual/AnimatedBackdrop.tsx` |
 | Résumé download | `public/resume.pdf` |
 
 ## Editing a case study

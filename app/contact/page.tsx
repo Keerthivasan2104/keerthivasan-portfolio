@@ -3,6 +3,7 @@ import { site } from "@/lib/site";
 import { AvailabilityBadge } from "@/components/ui/AvailabilityBadge";
 import { Reveal } from "@/components/ui/Reveal";
 import { CopyEmail } from "@/components/site/CopyEmail";
+import { AnimatedBackdrop } from "@/components/visual/AnimatedBackdrop";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -18,8 +19,13 @@ const details = [
 
 export default function ContactPage() {
   return (
-    <section className="shell pt-14 md:pt-20">
-      <div className="grid gap-14 md:grid-cols-[1.2fr_1fr] md:gap-20">
+    <section className="relative isolate overflow-hidden">
+      <AnimatedBackdrop
+        className="absolute inset-x-0 top-0 h-[30rem] opacity-50 [mask-image:radial-gradient(ellipse_at_64%_38%,black,transparent_68%)]"
+        intensity={0.8}
+      />
+
+      <div className="shell relative grid gap-14 pt-14 md:grid-cols-[1.2fr_1fr] md:gap-20 md:pt-20">
         <div>
           <Reveal>
             <AvailabilityBadge />

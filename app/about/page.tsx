@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { education, experience, site, skillGroups, tools } from "@/lib/site";
 import { AvailabilityBadge } from "@/components/ui/AvailabilityBadge";
 import { Button } from "@/components/ui/Button";
@@ -64,13 +65,15 @@ export default function AboutPage() {
 
           <Reveal delay={120}>
             <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-line bg-accent-soft">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,#ffffff,transparent_65%)]" />
-              <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <span className="font-display text-[5.5rem] leading-none text-accent/80">
-                  KA
-                </span>
-                <span className="eyebrow mt-3">Keerthivasan Annadurai</span>
-              </div>
+              <Image
+                src="/portrait.jpg"
+                alt="Keerthivasan Annadurai, UI/UX designer"
+                width={1200}
+                height={1500}
+                priority
+                sizes="(min-width: 768px) 20rem, 100vw"
+                className="h-full w-full object-cover"
+              />
             </div>
           </Reveal>
         </div>

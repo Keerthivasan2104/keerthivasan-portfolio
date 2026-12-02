@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Tag } from "@/components/ui/Tag";
+import { AnimatedBackdrop } from "@/components/visual/AnimatedBackdrop";
 import { ProjectCard } from "@/components/work/ProjectCard";
 
 export default function HomePage() {
@@ -16,59 +17,66 @@ export default function HomePage() {
       {/* ---------------------------------------------------------------- */}
       {/* Hero                                                             */}
       {/* ---------------------------------------------------------------- */}
-      <section className="shell pb-16 pt-14 md:pb-24 md:pt-24">
-        <div className="max-w-4xl">
-          <Reveal>
-            <div className="flex flex-wrap items-center gap-3">
-              <AvailabilityBadge />
-              <span className="eyebrow">{site.disciplines}</span>
-            </div>
-          </Reveal>
+      <section className="relative isolate overflow-hidden">
+        <AnimatedBackdrop
+          className="absolute inset-x-0 top-0 h-[36rem] opacity-60 [mask-image:radial-gradient(ellipse_at_68%_42%,black,transparent_66%)] sm:opacity-85"
+          intensity={0.9}
+        />
 
-          <Reveal delay={80}>
-            <h1 className="mt-7 display-xl text-ink">
-              I design complex enterprise products that people can{" "}
-              <em className="italic text-accent">actually use</em>.
-            </h1>
-          </Reveal>
+        <div className="shell relative pb-16 pt-14 md:pb-24 md:pt-24">
+          <div className="max-w-4xl">
+            <Reveal>
+              <div className="flex flex-wrap items-center gap-3">
+                <AvailabilityBadge />
+                <span className="eyebrow">{site.disciplines}</span>
+              </div>
+            </Reveal>
 
-          <Reveal delay={160}>
-            <p className="mt-7 max-w-xl text-[1.0625rem] leading-relaxed text-muted">
-              Two years simplifying role-based workflows across HRTech, healthcare
-              IoT, and retail — turning dense, multi-step systems into interfaces
-              people get on the first try.
-            </p>
-          </Reveal>
+            <Reveal delay={80}>
+              <h1 className="mt-7 display-xl text-ink">
+                I design complex enterprise products that people can{" "}
+                <em className="italic text-accent">actually use</em>.
+              </h1>
+            </Reveal>
 
-          <Reveal delay={240}>
-            <div className="mt-9 flex flex-wrap items-center gap-3">
-              <Button href="#work">View case studies</Button>
-              <Button href={site.resume} variant="secondary" download>
-                Download résumé
-              </Button>
-            </div>
+            <Reveal delay={160}>
+              <p className="mt-7 max-w-xl text-[1.0625rem] leading-relaxed text-muted">
+                Two years simplifying role-based workflows across HRTech, healthcare
+                IoT, and retail — turning dense, multi-step systems into interfaces
+                people get on the first try.
+              </p>
+            </Reveal>
+
+            <Reveal delay={240}>
+              <div className="mt-9 flex flex-wrap items-center gap-3">
+                <Button href="#work">View case studies</Button>
+                <Button href={site.resume} variant="secondary" download>
+                  Download résumé
+                </Button>
+              </div>
+            </Reveal>
+          </div>
+
+          <Reveal delay={320}>
+            <dl className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line md:mt-24 md:grid-cols-4">
+              {[
+                { value: "500+", label: "Hospital sensors monitored" },
+                { value: "76%", label: "Faster issue identification" },
+                { value: "3×", label: "Faster retail checkout" },
+                { value: "2+ yrs", label: "Designing enterprise products" },
+              ].map((stat) => (
+                <div key={stat.label} className="bg-bg px-5 py-6">
+                  <dt className="font-display text-3xl leading-none text-ink">
+                    {stat.value}
+                  </dt>
+                  <dd className="mt-2 text-xs leading-relaxed text-muted">
+                    {stat.label}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </Reveal>
         </div>
-
-        <Reveal delay={320}>
-          <dl className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line md:mt-24 md:grid-cols-4">
-            {[
-              { value: "500+", label: "Hospital sensors monitored" },
-              { value: "76%", label: "Faster issue identification" },
-              { value: "3×", label: "Faster retail checkout" },
-              { value: "2+ yrs", label: "Designing enterprise products" },
-            ].map((stat) => (
-              <div key={stat.label} className="bg-bg px-5 py-6">
-                <dt className="font-display text-3xl leading-none text-ink">
-                  {stat.value}
-                </dt>
-                <dd className="mt-2 text-xs leading-relaxed text-muted">
-                  {stat.label}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </Reveal>
       </section>
 
       {/* ---------------------------------------------------------------- */}
@@ -187,28 +195,36 @@ export default function HomePage() {
       {/* ---------------------------------------------------------------- */}
       <section className="shell pb-8 md:pb-16">
         <Reveal>
-          <div className="overflow-hidden rounded-3xl bg-accent px-6 py-14 md:px-14 md:py-20">
-            <p className="eyebrow text-white/60">Next step</p>
-            <h2 className="mt-4 max-w-2xl display-lg text-white">
-              Have a system that needs untangling?
-            </h2>
-            <p className="mt-4 max-w-lg text-[0.9375rem] leading-relaxed text-white/75">
-              I&rsquo;m available for full-time roles and select freelance projects.
-              The fastest way to reach me is email.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a
-                href={`mailto:${site.email}`}
-                className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-accent-strong transition-transform hover:-translate-y-px"
-              >
-                {site.email}
-              </a>
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white/10"
-              >
-                Contact page →
-              </Link>
+          <div className="relative isolate overflow-hidden rounded-3xl bg-accent px-6 py-14 md:px-14 md:py-20">
+            <AnimatedBackdrop
+              variant="dark"
+              className="absolute inset-0 opacity-80 [mask-image:radial-gradient(ellipse_at_80%_15%,black,transparent_70%)]"
+              intensity={0.75}
+            />
+
+            <div className="relative">
+              <p className="eyebrow text-white/60">Next step</p>
+              <h2 className="mt-4 max-w-2xl display-lg text-white">
+                Have a system that needs untangling?
+              </h2>
+              <p className="mt-4 max-w-lg text-[0.9375rem] leading-relaxed text-white/75">
+                I&rsquo;m available for full-time roles and select freelance projects.
+                The fastest way to reach me is email.
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <a
+                  href={`mailto:${site.email}`}
+                  className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-accent-strong transition-transform hover:-translate-y-px"
+                >
+                  {site.email}
+                </a>
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white/10"
+                >
+                  Contact page →
+                </Link>
+              </div>
             </div>
           </div>
         </Reveal>
