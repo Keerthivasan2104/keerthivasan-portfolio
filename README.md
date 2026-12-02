@@ -36,7 +36,7 @@ title: "MUGIL IoT Monitoring"
 slug: "iot"            # becomes /work/iot
 order: 1               # position on the home page
 domain: "Healthcare · IoT"
-cover: "/covers/iot.svg"
+cover: "/covers/iot-cover.jpg"
 summary: "One or two sentences shown on cards."
 tags: ["IoT", "Healthcare"]
 status: "published"    # set to "draft" to hide without deleting

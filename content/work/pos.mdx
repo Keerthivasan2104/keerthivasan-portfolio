@@ -1,134 +1,240 @@
 ---
-title: "Point of Sale & Inventory"
+title: "Retail POS Billing App"
 slug: "pos"
 order: 2
 client: "VVASAI Software Solutions"
-role: "UI/UX Designer"
-year: "2026"
-timeline: "5 months"
-team: "1 designer · 4 engineers · 1 product manager"
-platform: "Responsive web & mobile"
+role: "UX/UI Designer"
+year: "2025"
+timeline: ""
+team: ""
+platform: "Mobile app — Android & iOS"
 domain: "Retail · B2B"
-cover: "/covers/pos.svg"
-summary: "Redesigning billing and inventory for multi-branch retail — cutting the steps between a customer and a receipt, without breaking the workflows staff already knew."
-outcome: "A faster billing flow and a single inventory view across multiple branches."
-tags: ["POS", "Retail", "B2B", "Web & Mobile"]
+cover: "/covers/pos-cover.jpg"
+summary: "A mobile-first billing app that took a ten-item checkout from 74 seconds to 22 — by removing steps, not adding features."
+outcome: "3× faster checkout, with split cash and UPI payments handled without mental arithmetic."
+tags: ["POS", "Retail", "Mobile", "Design System"]
 status: "published"
 ---
 
 ## The problem
 
-A point-of-sale system is judged in seconds. If the cashier hesitates, the queue notices. If the inventory is wrong, the shop notices a week later.
+A retail billing system is judged in seconds. If the cashier hesitates, the queue notices.
 
-This client ran **multiple retail branches** on a billing and inventory system that had grown by addition: features bolted on, screens stacked, and a workflow that asked a cashier to confirm things the software could have known. The brief was blunt — make the frequent tasks faster, and make multi-branch stock make sense.
+Salespeople were running billing on an existing **web application** that was never built for the counter: slow product loading, manual searching, and a transaction spread across too many steps. During peak hours that meant long customer waits and a queue that never quite cleared.
 
-<Callout label="The design target">
-A cashier should be able to go from a customer walking up to a printed receipt without touching anything that isn't strictly necessary.
+<Callout label="The brief">
+Salespeople didn't need more features. They needed a **dedicated mobile app for faster billing** — and nothing else.
 </Callout>
+
+## What the stakeholders told us
+
+The scope came from conversations with the business team, salespeople, and the development team. Six findings set the direction:
+
+- The existing web application made billing time-consuming.
+- Salespeople needed a dedicated mobile application for faster billing.
+- The app should support quick customer selection and registration.
+- Cash and UPI payments should be easily accessible.
+- Salespeople should be able to view daily and monthly sales history.
+- **Inventory management, purchase orders, and detailed reports would stay in the web application.**
+
+That last point was the most important decision in the project. The mobile app would not try to be the whole system.
+
+## The scope decision
+
+Most POS redesigns fail by trying to fit the back office into a phone. We drew a hard line:
+
+<BeforeAfter
+  before={<p className="text-sm leading-relaxed text-muted">Billing, inventory, purchase orders, and reports all reachable from one mobile navigation — the counter tool carried the weight of the whole business.</p>}
+  after={<p className="text-sm leading-relaxed text-muted">Mobile is billing only: scan, bill, collect, share. Inventory, purchasing, and reports stay on the web app where they belong.</p>}
+/>
+
+That single constraint is why the app is fast. Every screen that didn't help a salesperson finish a sale was cut.
 
 ## Who it was for
 
-The same system served people with very different days:
+**Arun Kumar, 28** — works in a retail store managing customer billing, payments, and daily sales. Four years of smartphone experience, comfortable with POS software and digital payments.
 
-- **Cashiers** — speed above everything. They repeat the same flow hundreds of times a day.
-- **Branch managers** — need to see stock, sales, and exceptions without digging.
-- **Owners and administrators** — need the whole business across branches, at a summary level.
+He needs to serve customers faster during peak hours. His pain points were specific and familiar: time-consuming web billing, manual product searching, too many steps per transaction, and long customer waiting times.
 
-<Draft>
-Correct the roles and add rough counts if you have them (e.g. "used by N cashiers across M branches"). Real numbers make this section land.
-</Draft>
+> "I want to complete billing faster and serve customers without unnecessary delays."
 
-## What we heard
+<Figure
+  src="/work/pos/persona.jpg"
+  aspect="40 / 21"
+  alt="User persona card for Arun Kumar — occupation, tech experience, needs, and pain points"
+  caption="One persona, tightly scoped — because the product was tightly scoped."
+/>
 
-Feedback from **stakeholders and the technicians who support the tills** shaped the priorities more than any internal opinion. The recurring themes:
+## Empathy map
 
-- The billing screen asked for confirmation at points where staff were already certain.
-- Stock was technically accurate per branch but practically useless, because there was no view *across* branches.
-- Errors surfaced late — after a sale was committed — and fixing them meant a manager, a menu, and a memory of what happened.
+| | |
+|---|---|
+| **Says** | "Billing takes too much time." "I want to scan products instead of searching manually." "I need a simple way to collect payments." "Customers don't like waiting." |
+| **Thinks** | "How can I complete billing faster?" "Am I entering the correct product details?" "Can I manage everything using my mobile?" "How can I avoid billing errors?" |
+| **Does** | Searches for products and creates bills. Adds and manages customer details. Collects cash and UPI payments. Shares invoices and checks sales history. |
+| **Feels** | Frustrated by lengthy processes. Stressed during peak hours. Worried about transaction errors. Satisfied when billing is quick and accurate. |
 
-<Draft>
-Add the research detail here: how many people you spoke to, whether you watched anyone use the till, what the old screens actually looked like. If you have a before screenshot, this is where it goes.
-</Draft>
-
-## Constraints
-
-- **Speed is the feature.** Every added tap has a real cost in a queue.
-- **Small screens, busy hands.** The mobile version is used standing up, often one-handed.
-- **Multi-branch data model.** Branch, stock, and pricing rules had to stay visible without overwhelming the billing flow.
-- **Muscle memory.** Staff had learned the old flow. Changes had to be justified, not just cleaner.
-- **No room for silent failure.** A wrong price or a lost sale is worse than an ugly screen.
+The "feels" row is the design brief in four lines. Every decision after this was aimed at moving a cashier from *stressed* to *satisfied* as quickly as possible.
 
 ## Information architecture
 
-The structural change was separating **selling** from **managing**. Billing became a focused, almost linear flow. Everything about stock, branches, and reporting moved out of the till's path into a management area with its own navigation.
+The IA splits into five areas, with billing at the centre:
 
-<BeforeAfter
-  before={<p className="text-sm leading-relaxed text-muted">Billing, stock, and settings interleaved in one navigation. Cashiers passed management screens on the way to a sale.</p>}
-  after={<p className="text-sm leading-relaxed text-muted">Billing is linear and uninterrupted. Inventory and branch controls live in a separate, role-gated area.</p>}
+<Steps
+  items={[
+    { title: "Authentication & setup", body: "Splash, login, terminal selection, forgot PIN/OTP." },
+    { title: "Home / billing", body: "Shift metrics, quick scan action, held bills and parked carts, floor tools, daily invoice list." },
+    { title: "Counter billing & checkout", body: "Barcode/QR scanner, cart with quantity and discount edits, customer selection, payment settlement." },
+    { title: "Sales & transactions", body: "Sales history, invoice details, returns and refunds, refund payout, restock." },
+    { title: "Profile & store settings", body: "Cashier profile, staff shift, drawer float, notifications, sync states, logout." }
+  ]}
 />
 
 <Figure
-  alt="Before and after sitemap: tangled single navigation versus separated billing and management areas"
-  caption="Separating the till from the back office was the decision that made everything else possible."
+  src="/work/pos/ia.jpg"
+  aspect="1600 / 1209"
+  alt="Information architecture map: authentication, home and billing, counter billing and checkout, sales and transactions, profile and store settings"
+  caption="Five areas, one job each."
 />
 
 ## The billing flow
 
-The redesign removed confirmation steps that existed to protect the software rather than the cashier, moved product search to the front, and made the running total and item list unmissable.
+<Steps
+  items={[
+    { title: "Start", body: "Splash → login → home." },
+    { title: "Scan", body: "Barcode or QR, with manual entry as fallback." },
+    { title: "Cart", body: "Edit quantity, apply discounts and promotions, see the running total." },
+    { title: "Customer", body: "Search an existing customer or add a new one — or skip entirely." },
+    { title: "Pay", body: "Cash, UPI, or split tender. Partial amounts supported." },
+    { title: "Confirm", body: "Payment confirmation, then invoice generated and shared." },
+    { title: "Share", body: "Print slip, WhatsApp, SMS, or email." }
+  ]}
+/>
+
+<Figure
+  src="/work/pos/flow.jpg"
+  aspect="400 / 113"
+  alt="User flow diagram from splash screen through scan, cart, customer and payment to invoice sharing"
+  caption="The end-to-end flow, including the return path."
+/>
+
+## Wireframes
+
+I started on paper, then converted to low-fidelity digital wireframes to settle layout, component placement, and the structural foundation before any visual design.
+
+<Figure
+  src="/work/pos/wireframe.jpg"
+  aspect="1600 / 1049"
+  alt="Hand-drawn low-fidelity wireframes for payment settlement, split payment and order confirmation"
+  caption="Paper first. Cheap to throw away."
+/>
+
+## Design foundations
+
+The design system was built for **harsh retail lighting** and one-handed use.
+
+- **Colour** — a green/neutral/amber/blue primitive set with semantic roles, so status and payment states never drift.
+- **Spacing** — a 4px scale: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64.
+- **Radius** — 4, 8, 12, 16, 20, 24.
+- **Type** — Poppins at Display 32, Heading 24, Title 20, Body 16, Label 14, Caption 12.
+
+<Figure
+  src="/work/pos/foundations.jpg"
+  aspect="1600 / 1552"
+  alt="Colour primitives, spacing scale and corner radius tokens"
+  caption="Tokens first, screens second."
+/>
+
+## The screens
+
+Sixteen screens covering the full billing and payment journey:
+
+**Entry** — splash, authentication, floor hub.
+**Billing** — product scan, product found, cart review, customer select, new customer form.
+**Payment** — settlement overview, tender choice, cash tender, partial ledger, dynamic UPI QR, split success, order confirmation.
+**Archive** — sales history and reprints.
+
+<Figure
+  src="/work/pos/screens-1.jpg"
+  aspect="1600 / 821"
+  alt="Splash screen, sign-in, floor hub dashboard and the product scanner"
+  caption="Splash → sign in → floor hub → scanner. The first four screens a cashier ever sees."
+/>
+
+<Figure
+  src="/work/pos/screens-2.jpg"
+  aspect="1600 / 821"
+  alt="Product confirmation sheet, cart review, customer selection and new customer form"
+  caption="Scan → confirm → cart → customer. Two taps, no typing."
+/>
+
+<Figure
+  src="/work/pos/screens-3.jpg"
+  aspect="1600 / 880"
+  alt="Payment settlement, tender choice, cash tender capture and the partial-payment ledger"
+  caption="Settlement, tender choice, cash capture, and the pending-balance banner."
+/>
+
+<Figure
+  src="/work/pos/screens-4.jpg"
+  aspect="1600 / 839"
+  alt="Dynamic UPI QR, split payment success, order confirmation and sales history"
+  caption="Dynamic UPI QR, split success, confirmation, and the sales archive."
+/>
+
+## Checkout logic — the part that mattered most
+
+Indian retail runs on **split tender**. A customer pays part cash, part UPI, every day. The old flow left cashiers doing mental arithmetic at the counter, which is where errors happen.
+
+I designed four explicit states instead of one generic payment screen:
 
 <Steps
   items={[
-    { title: "Scan or search", body: "Barcode first, search always available and fast. The cursor is already where it needs to be." },
-    { title: "Build the basket", body: "Items, quantities, and discounts adjust inline with immediate totals — no modal detours." },
-    { title: "Take payment", body: "Cash, card, or split, chosen in one step with the amount pre-filled." },
-    { title: "Issue the receipt", body: "Print, share, or skip. The sale commits once, cleanly, with a clear success state." }
+    { title: "Exact payment", body: "Cash tendered matches the total. Single-tap completion." },
+    { title: "Excess cash", body: "Customer hands over a larger note. A high-visibility change banner shows exactly what to return." },
+    { title: "Split payment", body: "Cash plus a dynamic UPI QR that encodes the exact remaining balance." },
+    { title: "Partial ledger", body: "A persistent banner states the pending amount and blocks completion until it's collected." }
   ]}
 />
 
 <Figure
-  alt="Billing screen: item list, running total, and payment action in a single view"
-  caption="One screen, one job. The total and the primary action never leave the viewport."
+  src="/work/pos/checkout.jpg"
+  aspect="1600 / 909"
+  alt="Four payment scenarios side by side: exact payment, excess cash, split payment and partial ledger"
+  caption="Four states, zero arithmetic."
 />
 
-## Inventory across branches
+<Callout label="Design principle">
+Never make a cashier calculate under pressure. If the system knows the change, the system should say the change.
+</Callout>
 
-Stock was the second half of the problem. Per-branch stock was technically correct and practically useless, because nobody could answer *"do we have this anywhere else?"* without leaving the till and asking someone.
-
-The inventory view was built around that question: a single product view that shows stock by branch, with transfers and adjustments as explicit, auditable actions rather than quiet edits.
-
-<Figure
-  alt="Inventory view: product with per-branch stock levels and transfer action"
-  caption="Stock by branch, with adjustments recorded rather than overwritten."
-/>
-
-<Draft>
-Add the specifics: what inventory actions exist (transfer, adjust, receive), how permissions work, and how you handled the empty and error states. This is where a reviewer checks whether you understand operations, not just screens.
-</Draft>
-
-## Designing the system
-
-The product needed to work on a till, a tablet, and a phone. Rather than designing three things, I designed one set of components that reflow: a data table that becomes cards on small screens, a numeric keypad that docks to the thumb side, and a consistent set of states for every async action.
-
-<Draft>
-List the components you actually built and whether there was a Figma library, tokens, or written handoff documentation.
-</Draft>
-
-## Outcome
+## Results
 
 <Outcome
   items={[
-    { value: "1", label: "Uninterrupted billing flow, separated from management" },
-    { value: "All", label: "Branches visible in a single inventory view" },
-    { value: "3", label: "Form factors from one component set" }
+    { value: "3×", label: "Faster checkout" },
+    { value: "22s", label: "To ring 10 items, down from 74s" },
+    { value: "Split", label: "Cash + UPI handled without mental arithmetic" },
+    { value: "Paperless", label: "WhatsApp receipts widely adopted" }
   ]}
 />
 
-<Draft>
-Replace these with defensible results: average checkout time, taps per sale, number of branches live, stock discrepancies reduced, training time for new staff. If you only have qualitative feedback from staff, quote it — a cashier saying "it's faster" is evidence.
-</Draft>
+Two outcomes came from the field rather than the screen:
 
-## Reflection
+- **Aisle attendants used handhelds to break up peak evening queues** — the app moved the till to the customer instead of the other way round.
+- **WhatsApp receipts were adopted widely**, cutting thermal paper costs.
 
-The lesson here was that **removing things is design work**. Most of the improvement came from deleting confirmations and moving management screens out of the cashier&rsquo;s way, not from new visuals. The screens got simpler; the system behind them got stricter.
+> During weekend rush, the mobile app lets us walk right up to customers waiting in line, scan their baskets, and send the WhatsApp receipt before they even reach the counter.
+>
+> — Store Floor Supervisor, Keerthi Textiles & Retail
 
-What I would do differently: involve the technicians earlier in the component work. They knew the edge cases — refunds, voids, offline moments — that only appear after a year of real use, and a few of those surfaced later than they should have.
+## What I took away
+
+<Steps
+  items={[
+    { title: "Keep mobile strictly about billing speed", body: "Don't overload salespeople with deep inventory audits or warehouse replenishment on phones." },
+    { title: "Make payment states explicit", body: "Prominently display amount received, remaining due, and exact change to eliminate cashier math mistakes." },
+    { title: "Design for Indian retail reality", body: "Split UPI and cash tender are standard daily occurrences, not isolated edge cases." },
+    { title: "Place CTAs for one-handed use", body: "Bottom-sheet actions let clerks scan with one hand and tap with the other." }
+  ]}
+/>

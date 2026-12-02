@@ -144,7 +144,7 @@ export function Steps({
   items: { title: string; body: ReactNode }[];
 }) {
   return (
-    <ol className="my-10 flex flex-col gap-px overflow-hidden rounded-2xl border border-line bg-line">
+    <ol className="my-10 flex list-none flex-col gap-px overflow-hidden rounded-2xl border border-line bg-line">
       {items.map((item, i) => (
         <li key={item.title} className="bg-surface px-6 py-5">
           <div className="flex gap-4">

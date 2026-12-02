@@ -3,131 +3,203 @@ title: "MUGIL IoT Monitoring"
 slug: "iot"
 order: 1
 client: "VVASAI Software Solutions"
-role: "UI/UX Designer"
+role: "UX/UI Designer"
 year: "2025"
-timeline: "6 months"
-team: "1 designer · 3 engineers · 1 product manager"
+timeline: "3 months"
+team: ""
 platform: "Mobile app — iOS & Android"
 domain: "Healthcare · IoT"
-cover: "/covers/iot.svg"
-summary: "A mobile monitoring experience for 500+ hospital sensors, designed so staff can spot a failing unit at a glance and act before it becomes an incident."
-outcome: "500+ sensors across buildings, floors, and rooms brought into a single monitoring view."
-tags: ["IoT", "Healthcare", "Mobile", "Dashboards"]
+cover: "/covers/iot-cover.jpg"
+summary: "A real-time monitoring app for 500+ hospital sensors, designed so a technician can find a failing device and act before it becomes an incident."
+outcome: "76% faster issue identification across a multi-building hospital estate."
+tags: ["IoT", "Healthcare", "Mobile", "Design System"]
 status: "published"
 ---
 
 ## The problem
 
-Hospitals run on sensors. Temperature, humidity, pressure, gas, power — hundreds of small devices that quietly keep critical environments stable. At this client, those devices were monitored the old way: manual rounds, scattered readouts, and a spreadsheet that was already out of date by the time anyone opened it.
+Hospitals rely on hundreds of IoT sensors to keep critical environments stable — temperature, humidity, and air quality in ICUs, storerooms, and wards. At GEM Hospital that meant **500+ sensors spread across multiple buildings and floors**, monitored the only way anyone had found: manually.
 
-With **500+ sensors spread across buildings, floors, and rooms**, the real problem wasn't collecting data. It was *noticing*. A failing unit produced a number somewhere in a list. Nothing told a nurse or a facility technician that this specific room was drifting out of range, right now, and needed attention.
+Staff walked rounds, checked readouts, and phoned each other. By the time a problem surfaced, it had usually been failing for hours.
 
-<Callout label="The brief in one line">
-Design a mobile experience where a person can open the app, understand the state of the entire estate in seconds, and know exactly what to do next.
+<Callout label="The core failure">
+The data existed. The **visibility** didn't. A technician could not answer three basic questions without physically walking the building: *Which sensor is critical right now? Where exactly is it? How long has it been like this?*
 </Callout>
 
 ## Who it was for
 
-<Draft>
-Confirm the actual roles and how many people used each one. My working assumption from the brief: **facility / biomedical technicians** who respond to faults, **ward and nursing staff** who need to know whether their area is safe, and **hospital administrators** who need an overview without the detail. Replace or correct this before publishing.
-</Draft>
+The platform served two very different days:
 
-These three groups wanted opposite things from the same screen. Technicians needed depth and history. Ward staff needed a single green-or-red answer. Administrators needed totals and trends. The design had to serve all three without becoming three separate apps.
-
-## Research and framing
+- **Hospital administrators** — managing multiple branches, needing an overview of sensor health without the detail.
+- **Maintenance technicians** — on their feet, on call, responsible for finding and fixing the actual device.
 
 <Draft>
-Add what you actually did here — site visits, interviews, shadowing a technician on rounds, reviewing the existing system, competitor scan. Even two or three conversations are worth describing. Recruiters read this section to judge whether you talk to users at all.
+Add the team you worked with (design lead, engineers, PM) if you want it in the sidebar — the deck doesn't record it.
 </Draft>
 
-What the research pointed to was a **hierarchy problem, not a data problem**. People think about hospitals spatially: *this building, this floor, this ward, this room*. The old system was organised by device ID. That mismatch — device-centric data, place-centric humans — was the root of most confusion.
+### Primary persona
+
+**George Austin, 32** — Maintenance Technician, multi-floor hospital, 5+ years in equipment maintenance. Day shift, on call for emergencies, medium tech proficiency, mobile-first.
+
+> "By the time I find out a sensor is down, I've already lost hours."
+
+His goals were blunt: reduce manual checks, reach the exact location with clear information, understand severity at a glance, and see when a sensor was last active. His pain points were equally clear — no centralized system, delayed detection, no last-updated timestamp, and unclear severity that made prioritising impossible.
 
 <Figure
-  alt="Information architecture: Building → Floor → Room → Sensor, with a cross-cutting Alerts layer"
-  caption="The spatial hierarchy that replaced device-ID navigation."
+  src="/work/iot/persona.jpg"
+  aspect="400 / 267"
+  alt="Persona card for George Austin — a maintenance technician's goals, motivations, priorities, and pain points"
+  caption="The persona that anchored every screen decision."
 />
 
-## Constraints that shaped the design
+## Research
 
-- **Real-time data, imperfect networks.** Hospital Wi-Fi drops in stairwells and basements. The interface had to show *last updated* honestly rather than pretending a stale value was live.
-- **Alert fatigue is a safety issue.** If everything is red, nothing is. Severity had to be earned, not sprayed across the screen.
-- **Glanceable under pressure.** A technician checking a sensor while walking a corridor gets maybe two seconds. Hierarchy had to survive that.
-- **Accessibility was non-negotiable.** Status could never be communicated by colour alone — not for colour-blind users, not on a cracked phone screen in bad light.
-- **Role-based visibility.** Not everyone should see every building, and not everyone should be able to acknowledge an alert.
-
-## Designing for the glance
-
-The core decision was to make the **sensor card** carry the entire status story in one unit: a clear state label, an icon that repeats the meaning, a colour that reinforces it, the current reading, and a timestamp.
-
-<Figure
-  alt="Sensor card anatomy: state label, icon, colour, reading, timestamp, and trend"
-  caption="Colour, icon, and text always agree — so the state survives colour-blindness, glare, and screenshots."
-/>
-
-Three states, three weights:
-
-- **Healthy** — quiet. Present but visually recessive, so it never competes for attention.
-- **Warning** — amber, with the specific reading that triggered it.
-- **Critical** — the only element allowed to move, pulse, or break the grid.
-
-<Callout label="Design principle" tone="warning">
-A screen where everything shouts is a screen where nothing is heard. Most of the interface had to be deliberately boring so the one critical alert could not be missed.
-</Callout>
-
-## Handling an alert
-
-An alert is not a notification — it is a short, high-stakes workflow. The design mapped it end to end:
+Two activities shaped the work: **user interviews** with hospital staff, and a **user survey** with healthcare professionals.
 
 <Steps
   items={[
-    { title: "Notice", body: "A push notification or an in-app critical state, with the room and the reading — enough to judge urgency before opening anything." },
-    { title: "Locate", body: "One tap lands on the sensor detail, already scoped to its building, floor, and room. No hunting." },
-    { title: "Understand", body: "Current reading against its safe range, plus a short history, so the person knows whether this is a blip or a trend." },
-    { title: "Acknowledge", body: "An explicit acknowledgement step, so the team can see who is handling it and avoid two people responding to the same fault." },
-    { title: "Resolve", body: "A clear resolved state that returns the sensor to quiet, and records the event for review." }
+    { title: "Real-time visibility", body: "Staff need a clear, live view of all sensors without manual checks. Static lists were the single biggest complaint." },
+    { title: "Instant alert notifications", body: "Users need immediate notification when a critical or warning condition is detected — not a report they have to go and read." },
+    { title: "Faster response is critical", body: "Quick detection and action is essential. Every minute between fault and response has an operational cost." }
   ]}
 />
 
-<Figure
-  alt="Alert lifecycle: notice → locate → understand → acknowledge → resolve"
-  caption="The alert flow, designed to be completed one-handed while walking."
+Three design priorities fell out of that:
+
+- **Critical condition alerts** — prioritise real-time alerts and faster identification of environmental issues.
+- **Centralized monitoring** — one dashboard across locations and devices, not one screen per building.
+- **Accessible device history** — make history and alert records easy to reach for decisions and traceability.
+
+## The five questions
+
+Before designing anything, I wrote the product brief as five answers:
+
+<Steps
+  items={[
+    { title: "What", body: "Real-time hospital monitoring — monitor sensors, detect issues instantly, provide continuous operational visibility." },
+    { title: "When", body: "During critical situations — the moment a sensor drifts out of range, not at the next scheduled check." },
+    { title: "Who", body: "Hospital admins and technicians — administrators across branches, technicians handling on-site maintenance." },
+    { title: "Where", body: "Across multi-branch monitoring — dashboards and mobile, across buildings, floors, and rooms." },
+    { title: "Why", body: "Reducing critical delays — manual monitoring caused delayed detection, missed alerts, and inefficient response." }
+  ]}
 />
 
-## Building the system
+## Mapping the journey
 
-Because this was a mobile product with many repeated states, I built the UI as a small design system rather than a set of screens: a sensor card with all its variants, a status token set, list and detail templates, and defined empty, loading, offline, and error states.
+The journey map exposed where the old process actually broke. It wasn't one moment — it was four, each with its own failure:
 
-<Figure
-  alt="Component library: sensor cards, status tokens, alert rows, empty and error states"
-  caption="Components and states — including the ones nobody designs until they break."
+<Steps
+  items={[
+    { title: "Alert received", body: "The notification doesn't say which building or where. Pain: no location context. Opportunity: put the full location in the alert itself." },
+    { title: "Location identified", body: "The user can't work out which sensor is faulty. Opportunity: a clear Building → Floor → Zone hierarchy." },
+    { title: "Travel to site", body: "No guidance to reach the device. Opportunity: let users pull up sensor status and history before they arrive." },
+    { title: "Inspect and fix", body: "No history or error detail on-site. Opportunity: recent readings, error logs, and last maintenance info in the same screen." }
+  ]}
 />
 
-<Draft>
-Add the actual component list and whether you shipped a Figma library, tokens, or documented specs for developers. If you wrote handoff documentation, mention it — it is a differentiator at your experience level.
-</Draft>
+<Callout label="Design insight" tone="warning">
+The app's job was not to show more data. It was to **collapse four separate trips into one screen** — so a technician knows what is wrong, where it is, and what happened before, without walking anywhere first.
+</Callout>
 
-## What we learned from testing
+## Information architecture
 
-<Draft>
-Describe any usability testing you ran. The most valuable detail is always **what users got wrong** and what you changed as a result. If testing was informal (colleague walkthroughs, stakeholder review), say that honestly — it still counts, and it is more credible than an unsupported claim.
-</Draft>
+The structure follows how people think about a hospital: **spatially**. Login → branch selection → branch dashboard → building → floor → room → sensor. Two cross-cutting views sit on top: **status view** (all critical sensors, regardless of location) and **building view**.
 
-## Outcome
+<Figure
+  src="/work/iot/ia.jpg"
+  aspect="125 / 156"
+  alt="Information architecture map: login, home, sensor details, notification and profile, each branching into their screens"
+  caption="Spatial hierarchy first, with status as a parallel lens."
+/>
+
+Two decisions mattered most:
+
+1. **Branch selection before the dashboard.** Multi-branch users pick a branch first, so every number on the next screen is scoped and unambiguous.
+2. **A status/building toggle.** Some users think "show me everything critical." Others think "show me this wing." Both are valid, so the dashboard offers both instead of picking a winner.
+
+## Designing for the glance
+
+Status is communicated three ways at once — **colour, label, and position** — so it survives colour-blindness, glare, and a cracked screen.
+
+| State | Colour | Meaning |
+|---|---|---|
+| Critical | `#E42929` | Immediate attention required |
+| Warning | `#F88D2F` | Drifting out of range |
+| Normal | `#4EA24C` | Within safe limits |
+
+<Figure
+  src="/work/iot/glance.jpg"
+  aspect="927 / 912"
+  alt="Room sensor list with critical cards, and the emergency alert history showing timestamps"
+  caption="Colour never carries meaning alone: every reading is paired with a label, a location, and a timestamp."
+/>
+
+Three details I'd defend in a review:
+
+- **Exact location strings.** Not "ICU Bay 1" but "Diagnostics Wing — Second Floor — ICU Bay 1". The technician should never have to translate.
+- **Last-updated timestamps.** A stale reading is worse than no reading. Inactive sensors show the exact date and time they went offline.
+- **A blinking indicator when a new sensor is added**, so users notice estate changes without hunting.
+
+## Design system
+
+The visual language was kept deliberately plain so status colour could do the work.
 
 <Outcome
   items={[
-    { value: "500+", label: "Sensors brought into a single monitoring view" },
-    { value: "4", label: "Levels of spatial hierarchy — building to sensor" },
-    { value: "1", label: "Glanceable status system replacing manual rounds" }
+    { value: "Poppins", label: "Typeface across the product" },
+    { value: "#1E89B0", label: "Primary blue" },
+    { value: "#EDF7FA", label: "Soft blue-grey background" },
+    { value: "#202020", label: "Primary text" },
+    { value: "4-col", label: "Grid at 375px, 16px margins" }
   ]}
 />
 
-<Draft>
-Replace the placeholder metrics above with anything you can measure or defend: time to acknowledge an alert, number of buildings or wards onboarded, reduction in manual checks, adoption after launch. Qualitative outcomes are fine too — just be specific and honest.
-</Draft>
+## The screens
+
+Sixteen screens from authentication through to alert history:
+
+**Authentication** — splash, login, forgot password, OTP verification, reset password.
+**Monitoring** — branch selection, branch dashboard, building view, floor list, room list, sensor detail, temperature history, emergency alerts, statistics.
+**Support** — notifications, profile, settings, change password, logout.
+
+<Figure
+  src="/work/iot/wireframe.jpg"
+  aspect="16 / 13"
+  alt="Wireframe pass: low-fidelity phone screens with the finished dashboard highlighted in the centre"
+  caption="Wireframes first — the layout was settled before a single colour was chosen."
+/>
+
+<Figure
+  src="/work/iot/screens-branch.jpg"
+  aspect="229 / 253"
+  alt="Branch selection screen and the branch dashboard with its connected-device donut and critical sensor list"
+  caption="Branch selection, then the dashboard: 100 devices, 40 critical — the first thing a technician sees."
+/>
+
+<Figure
+  src="/work/iot/screens-sensor.jpg"
+  aspect="463 / 436"
+  alt="Sensor detail screens for temperature and humidity, showing live gauges, safe ranges and history links"
+  caption="Sensor detail: current reading, safe range, and history in one place."
+/>
+
+## Results
+
+<Outcome
+  items={[
+    { value: "76%", label: "Faster issue identification (up from 24%)" },
+    { value: "45%", label: "Share of improvement from quicker response" },
+    { value: "30%", label: "From location accuracy" },
+    { value: "25%", label: "From maintenance efficiency" }
+  ]}
+/>
+
+> Finding critical sensors and responding to alerts is now faster and more organized. The centralized dashboard provides better visibility across all connected devices.
+>
+> — John Michael, Biomedical Engineer (app user)
 
 ## Reflection
 
-The hardest part of this project was not the UI. It was resisting the urge to show everything. Early versions were dense and impressive in a review, and useless in a corridor. The turning point was accepting that **the app&rsquo;s job was to hide 95% of the data** and surface only what changes a decision.
+The hard part wasn't the UI. It was resisting the urge to show everything. Early versions were dense and impressive in a review, and useless in a corridor. The turning point was accepting that the app's job was to **hide most of the data** and surface only what changes a decision.
 
-If I did it again, I would push earlier for a shared definition of severity with the clinical team. We spent time negotiating what counted as critical *after* the visuals existed, which meant reworking states late.
+If I ran it again, I'd push earlier for a shared definition of severity with the clinical team. We negotiated what counted as "critical" after the visuals existed, which meant reworking states late.

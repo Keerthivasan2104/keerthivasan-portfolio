@@ -53,10 +53,10 @@ export default function HomePage() {
         <Reveal delay={320}>
           <dl className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line md:mt-24 md:grid-cols-4">
             {[
-              { value: "2+", label: "Years designing products" },
               { value: "500+", label: "Hospital sensors monitored" },
-              { value: "3", label: "Domains: HR, IoT, retail" },
-              { value: "2", label: "In-depth case studies" },
+              { value: "76%", label: "Faster issue identification" },
+              { value: "3×", label: "Faster retail checkout" },
+              { value: "2+ yrs", label: "Designing enterprise products" },
             ].map((stat) => (
               <div key={stat.label} className="bg-bg px-5 py-6">
                 <dt className="font-display text-3xl leading-none text-ink">
