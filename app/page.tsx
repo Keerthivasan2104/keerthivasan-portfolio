@@ -195,7 +195,7 @@ export default function HomePage() {
       {/* ---------------------------------------------------------------- */}
       <section className="shell pb-8 md:pb-16">
         <Reveal>
-          <div className="relative isolate overflow-hidden rounded-3xl bg-accent px-6 py-14 md:px-14 md:py-20">
+          <div className="relative isolate overflow-hidden rounded-3xl bg-accent-deep px-6 py-14 md:px-14 md:py-20">
             <AnimatedBackdrop
               variant="dark"
               className="absolute inset-0 opacity-80 [mask-image:radial-gradient(ellipse_at_80%_15%,black,transparent_70%)]"

@@ -20,13 +20,21 @@ npm run typecheck  # TypeScript only
 | Name, email, links, experience, skills, tools | `lib/site.ts` |
 | Case study copy | `content/work/*.mdx` |
 | Case study metadata (role, timeline, cover…) | Frontmatter at the top of each `.mdx` |
-| Colours, type, spacing, prose styles | `app/globals.css` (`@theme` block) |
+| Colours, type, spacing, prose styles | `app/globals.css` (`@theme` block + `html.dark` overrides) |
+| Theme toggle | `components/ui/ThemeToggle.tsx` |
 | Reusable UI | `components/ui/` |
 | Case-study blocks (`Figure`, `Callout`, `Outcome`…) | `components/case-study/blocks.tsx` |
 | Images | `public/` |
 | Portrait | `public/portrait.jpg` |
 | Animated 3D backdrop (canvas, no dependencies) | `components/visual/AnimatedBackdrop.tsx` |
 | Résumé download | `public/resume.pdf` |
+
+## Theme
+
+Light is the default; the toggle in the header switches to dark and saves the
+choice in `localStorage`. First-time visitors follow `prefers-color-scheme`.
+All colours are tokens in `app/globals.css` — `html.dark` overrides them, so
+components almost never need `dark:` classes.
 
 ## Editing a case study
 

@@ -18,6 +18,15 @@ const COLORS: Record<Variant, string> = {
   dark: "255, 255, 255",
 };
 
+/** The light scene follows the theme accent so it stays visible on dark. */
+function readAccentColor(fallback: string) {
+  const value = getComputedStyle(document.documentElement)
+    .getPropertyValue("--accent-rgb")
+    .trim();
+
+  return value || fallback;
+}
+
 /** Evenly distributed points on a unit sphere. */
 function fibonacciSphere(count: number): Array<[number, number, number]> {
   const points: Array<[number, number, number]> = [];
@@ -92,7 +101,8 @@ export function AnimatedBackdrop({
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const color = COLORS[variant];
+    let color =
+      variant === "dark" ? COLORS.dark : readAccentColor(COLORS.light);
     const points = fibonacciSphere(nodes);
     const edges = buildEdges(points, 0.36);
     const rings = [buildRing(1.45, 0.62), buildRing(1.68, -0.4)];
@@ -259,6 +269,16 @@ export function AnimatedBackdrop({
     );
     intersectionObserver.observe(canvas);
 
+    const themeObserver = new MutationObserver(() => {
+      if (variant === "dark") return;
+      color = readAccentColor(COLORS.light);
+      if (reduceMotion) draw(0);
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+
     const onVisibilityChange = () => {
       if (document.hidden) stop();
       else if (inView) start();
@@ -271,6 +291,7 @@ export function AnimatedBackdrop({
       stop();
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
+      themeObserver.disconnect();
       window.removeEventListener("pointermove", onPointerMove);
       document.removeEventListener("visibilitychange", onVisibilityChange);
     };

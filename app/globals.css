@@ -1,13 +1,17 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme static {
   --color-bg: #faf9f6;
   --color-surface: #ffffff;
   --color-ink: #0f1412;
   --color-muted: #5f6b6a;
+  --color-body: #2a3330;
   --color-line: #e4e7e4;
   --color-accent: #0b4f6c;
   --color-accent-strong: #083a50;
+  --color-accent-deep: #0b4f6c;
   --color-accent-soft: #e8f1f5;
   --color-success: #2e7d5b;
   --color-warning: #b7791f;
@@ -21,11 +25,33 @@
 }
 
 @layer base {
+  :root {
+    --accent-rgb: 11, 79, 108;
+  }
+
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     scroll-behavior: smooth;
     scroll-padding-top: 6rem;
+  }
+
+  html.dark {
+    color-scheme: dark;
+    --color-bg: #081013;
+    --color-surface: #0f191c;
+    --color-ink: #e9efed;
+    --color-muted: #93a5a2;
+    --color-body: #c3cfcc;
+    --color-line: #1f2f32;
+    --color-accent: #7cc7e0;
+    --color-accent-strong: #083a50;
+    --color-accent-deep: #0b4f6c;
+    --color-accent-soft: #122a33;
+    --color-success: #5fc79a;
+    --color-warning: #e0b25c;
+    --color-danger: #e58a83;
+    --accent-rgb: 124, 199, 224;
   }
 
   body {
@@ -36,7 +62,7 @@
   }
 
   ::selection {
-    background-color: var(--color-accent);
+    background-color: var(--color-accent-deep);
     color: #fff;
   }
 
@@ -163,7 +189,7 @@
   }
 
   .prose-case p {
-    color: #2a3330;
+    color: var(--color-body);
   }
 
   .prose-case strong {
@@ -212,5 +238,42 @@
     height: 1px;
     background: var(--color-line);
     margin-block: 3rem;
+  }
+
+  .prose-case table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-block: 1.5rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .prose-case th,
+  .prose-case td {
+    border: 1px solid var(--color-line);
+    padding: 0.7rem 0.9rem;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .prose-case th {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .prose-case td {
+    color: var(--color-body);
+  }
+
+  .prose-case :not(pre) > code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    padding: 0.1rem 0.35rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.25rem;
+    background-color: var(--color-surface);
+    color: var(--color-ink);
   }
 }

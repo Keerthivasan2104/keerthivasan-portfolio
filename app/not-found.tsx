@@ -12,7 +12,7 @@ export default function NotFound() {
       <div className="mt-8 flex gap-3">
         <Link
           href="/"
-          className="rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-strong"
+          className="rounded-full bg-accent-deep px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-strong"
         >
           Back home
         </Link>

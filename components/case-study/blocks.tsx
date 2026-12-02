@@ -24,7 +24,9 @@ export function Figure({
     <figure className="my-10">
       <div
         className={`relative overflow-hidden rounded-2xl border border-line bg-surface ${
-          contain ? "" : "bg-[radial-gradient(circle_at_20%_20%,#e8f1f5,transparent_60%)]"
+          contain
+            ? ""
+            : "bg-[radial-gradient(circle_at_20%_20%,var(--color-accent-soft),transparent_60%)]"
         }`}
         style={{ aspectRatio: aspect }}
       >
