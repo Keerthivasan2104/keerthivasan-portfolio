@@ -13,7 +13,7 @@ export const site = {
   // TODO: add your LinkedIn profile URL
   linkedin: "https://www.linkedin.com/in/keerthivasan-annadurai",
   // TODO: update once you pick your final Vercel project name
-  url: "https://keerthivasan.vercel.app",
+  url: "https://keerthivasan-portfolio-ten.vercel.app",
   availability: "Open to opportunities",
   resume: "/resume.pdf",
 } as const;

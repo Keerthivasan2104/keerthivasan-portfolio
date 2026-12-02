@@ -71,12 +71,15 @@ Export at 2× and keep one consistent aspect ratio per project (16:10 recommende
 
 ## Deploy
 
+Live at **https://keerthivasan-portfolio-ten.vercel.app** (Vercel project
+`keerthivasan2104s-projects/keerthivasan-portfolio`).
+
 ```bash
-npx vercel        # or push to GitHub and import on vercel.com
+vercel --prod        # deploy the current directory to production
 ```
 
-Set the production URL in `lib/site.ts` → `site.url` so metadata and the sitemap
-are correct.
+`site.url` in `lib/site.ts` already points at the production domain, so
+metadata, the sitemap, and robots stay correct.
 
 ## Before you publish
 

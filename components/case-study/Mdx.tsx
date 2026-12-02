@@ -30,6 +30,7 @@ export function Mdx({ source }: { source: string }) {
         source={source}
         components={components}
         options={{
+          blockJS: false,
           mdxOptions: { remarkPlugins: [remarkGfm] },
         }}
       />

@@ -9,7 +9,7 @@ decks. What remains is mostly personal detail that only you can confirm.
 ## Global
 
 - [ ] **LinkedIn URL** — `lib/site.ts` → `site.linkedin` is a best guess and could not be verified. Replace it with your real profile or remove the link from the footer and contact page.
-- [ ] **Production URL** — `lib/site.ts` → `site.url`. Update after your first Vercel deploy so metadata, sitemap, and robots are correct.
+- [x] **Production URL** — deployed at `https://keerthivasan-portfolio-ten.vercel.app` and set in `lib/site.ts` → `site.url`.
 - [ ] **Portrait** — optional. The About page currently uses a monogram block; add `public/portrait.jpg` (4:5, ~1200×1500) and swap it in `app/about/page.tsx` if you want a photo.
 - [ ] **Testimonials** — the two quotes on the case studies come from the project decks (John Michael, Biomedical Engineer; Store Floor Supervisor, Keerthi Textiles & Retail). Independent quotes from VVASAI colleagues would strengthen the home page.
 - [ ] **Résumé** — `public/resume.pdf` is your current file. Re-export it after any change.
