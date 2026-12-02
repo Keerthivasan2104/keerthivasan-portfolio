@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-label="Abstract sensor network illustration">
+  <defs>
+    <radialGradient id="bg" cx="28%" cy="18%" r="95%">
+      <stop offset="0%" stop-color="#12617f"/>
+      <stop offset="55%" stop-color="#0b4f6c"/>
+      <stop offset="100%" stop-color="#072f42"/>
+    </radialGradient>
+    <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M80 0H0V80" fill="none" stroke="#ffffff" stroke-opacity="0.055"/>
+    </pattern>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <rect width="1600" height="1000" fill="url(#grid)"/>
+
+  <!-- connective tissue -->
+  <g stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.5" fill="none">
+    <path d="M410 320 L650 230 L860 360 L1110 270 L1250 450"/>
+    <path d="M650 230 L700 520 L950 610 L1250 450"/>
+    <path d="M410 320 L470 650 L700 520"/>
+    <path d="M860 360 L950 610 L1150 720"/>
+    <path d="M1110 270 L1150 720"/>
+  </g>
+
+  <!-- nodes -->
+  <g fill="#ffffff">
+    <circle cx="410" cy="320" r="7" opacity="0.85"/>
+    <circle cx="650" cy="230" r="6" opacity="0.6"/>
+    <circle cx="860" cy="360" r="7" opacity="0.85"/>
+    <circle cx="1110" cy="270" r="6" opacity="0.6"/>
+    <circle cx="1250" cy="450" r="7" opacity="0.85"/>
+    <circle cx="470" cy="650" r="6" opacity="0.6"/>
+    <circle cx="700" cy="520" r="7" opacity="0.85"/>
+    <circle cx="950" cy="610" r="6" opacity="0.6"/>
+    <circle cx="1150" cy="720" r="7" opacity="0.85"/>
+  </g>
+
+  <!-- status rings -->
+  <g fill="none" stroke-width="2">
+    <circle cx="860" cy="360" r="34" stroke="#7fd6b0" stroke-opacity="0.75"/>
+    <circle cx="860" cy="360" r="58" stroke="#7fd6b0" stroke-opacity="0.28"/>
+    <circle cx="1250" cy="450" r="26" stroke="#f0b45e" stroke-opacity="0.8"/>
+    <circle cx="410" cy="320" r="26" stroke="#7fd6b0" stroke-opacity="0.55"/>
+  </g>
+
+  <!-- critical alert -->
+  <g filter="url(#glow)">
+    <circle cx="950" cy="610" r="12" fill="#e8654f"/>
+    <circle cx="950" cy="610" r="30" fill="none" stroke="#e8654f" stroke-opacity="0.45" stroke-width="2"/>
+    <circle cx="950" cy="610" r="52" fill="none" stroke="#e8654f" stroke-opacity="0.18" stroke-width="2"/>
+  </g>
+
+  <!-- horizon lines -->
+  <g stroke="#ffffff" stroke-opacity="0.07" stroke-width="1">
+    <path d="M0 820 H1600"/>
+    <path d="M0 860 H1600"/>
+    <path d="M0 900 H1600"/>
+  </g>
+</svg>

@@ -1,0 +1,134 @@
+---
+title: "Point of Sale & Inventory"
+slug: "pos"
+order: 2
+client: "VVASAI Software Solutions"
+role: "UI/UX Designer"
+year: "2026"
+timeline: "5 months"
+team: "1 designer · 4 engineers · 1 product manager"
+platform: "Responsive web & mobile"
+domain: "Retail · B2B"
+cover: "/covers/pos.svg"
+summary: "Redesigning billing and inventory for multi-branch retail — cutting the steps between a customer and a receipt, without breaking the workflows staff already knew."
+outcome: "A faster billing flow and a single inventory view across multiple branches."
+tags: ["POS", "Retail", "B2B", "Web & Mobile"]
+status: "published"
+---
+
+## The problem
+
+A point-of-sale system is judged in seconds. If the cashier hesitates, the queue notices. If the inventory is wrong, the shop notices a week later.
+
+This client ran **multiple retail branches** on a billing and inventory system that had grown by addition: features bolted on, screens stacked, and a workflow that asked a cashier to confirm things the software could have known. The brief was blunt — make the frequent tasks faster, and make multi-branch stock make sense.
+
+<Callout label="The design target">
+A cashier should be able to go from a customer walking up to a printed receipt without touching anything that isn't strictly necessary.
+</Callout>
+
+## Who it was for
+
+The same system served people with very different days:
+
+- **Cashiers** — speed above everything. They repeat the same flow hundreds of times a day.
+- **Branch managers** — need to see stock, sales, and exceptions without digging.
+- **Owners and administrators** — need the whole business across branches, at a summary level.
+
+<Draft>
+Correct the roles and add rough counts if you have them (e.g. "used by N cashiers across M branches"). Real numbers make this section land.
+</Draft>
+
+## What we heard
+
+Feedback from **stakeholders and the technicians who support the tills** shaped the priorities more than any internal opinion. The recurring themes:
+
+- The billing screen asked for confirmation at points where staff were already certain.
+- Stock was technically accurate per branch but practically useless, because there was no view *across* branches.
+- Errors surfaced late — after a sale was committed — and fixing them meant a manager, a menu, and a memory of what happened.
+
+<Draft>
+Add the research detail here: how many people you spoke to, whether you watched anyone use the till, what the old screens actually looked like. If you have a before screenshot, this is where it goes.
+</Draft>
+
+## Constraints
+
+- **Speed is the feature.** Every added tap has a real cost in a queue.
+- **Small screens, busy hands.** The mobile version is used standing up, often one-handed.
+- **Multi-branch data model.** Branch, stock, and pricing rules had to stay visible without overwhelming the billing flow.
+- **Muscle memory.** Staff had learned the old flow. Changes had to be justified, not just cleaner.
+- **No room for silent failure.** A wrong price or a lost sale is worse than an ugly screen.
+
+## Information architecture
+
+The structural change was separating **selling** from **managing**. Billing became a focused, almost linear flow. Everything about stock, branches, and reporting moved out of the till's path into a management area with its own navigation.
+
+<BeforeAfter
+  before={<p className="text-sm leading-relaxed text-muted">Billing, stock, and settings interleaved in one navigation. Cashiers passed management screens on the way to a sale.</p>}
+  after={<p className="text-sm leading-relaxed text-muted">Billing is linear and uninterrupted. Inventory and branch controls live in a separate, role-gated area.</p>}
+/>
+
+<Figure
+  alt="Before and after sitemap: tangled single navigation versus separated billing and management areas"
+  caption="Separating the till from the back office was the decision that made everything else possible."
+/>
+
+## The billing flow
+
+The redesign removed confirmation steps that existed to protect the software rather than the cashier, moved product search to the front, and made the running total and item list unmissable.
+
+<Steps
+  items={[
+    { title: "Scan or search", body: "Barcode first, search always available and fast. The cursor is already where it needs to be." },
+    { title: "Build the basket", body: "Items, quantities, and discounts adjust inline with immediate totals — no modal detours." },
+    { title: "Take payment", body: "Cash, card, or split, chosen in one step with the amount pre-filled." },
+    { title: "Issue the receipt", body: "Print, share, or skip. The sale commits once, cleanly, with a clear success state." }
+  ]}
+/>
+
+<Figure
+  alt="Billing screen: item list, running total, and payment action in a single view"
+  caption="One screen, one job. The total and the primary action never leave the viewport."
+/>
+
+## Inventory across branches
+
+Stock was the second half of the problem. Per-branch stock was technically correct and practically useless, because nobody could answer *"do we have this anywhere else?"* without leaving the till and asking someone.
+
+The inventory view was built around that question: a single product view that shows stock by branch, with transfers and adjustments as explicit, auditable actions rather than quiet edits.
+
+<Figure
+  alt="Inventory view: product with per-branch stock levels and transfer action"
+  caption="Stock by branch, with adjustments recorded rather than overwritten."
+/>
+
+<Draft>
+Add the specifics: what inventory actions exist (transfer, adjust, receive), how permissions work, and how you handled the empty and error states. This is where a reviewer checks whether you understand operations, not just screens.
+</Draft>
+
+## Designing the system
+
+The product needed to work on a till, a tablet, and a phone. Rather than designing three things, I designed one set of components that reflow: a data table that becomes cards on small screens, a numeric keypad that docks to the thumb side, and a consistent set of states for every async action.
+
+<Draft>
+List the components you actually built and whether there was a Figma library, tokens, or written handoff documentation.
+</Draft>
+
+## Outcome
+
+<Outcome
+  items={[
+    { value: "1", label: "Uninterrupted billing flow, separated from management" },
+    { value: "All", label: "Branches visible in a single inventory view" },
+    { value: "3", label: "Form factors from one component set" }
+  ]}
+/>
+
+<Draft>
+Replace these with defensible results: average checkout time, taps per sale, number of branches live, stock discrepancies reduced, training time for new staff. If you only have qualitative feedback from staff, quote it — a cashier saying "it's faster" is evidence.
+</Draft>
+
+## Reflection
+
+The lesson here was that **removing things is design work**. Most of the improvement came from deleting confirmations and moving management screens out of the cashier&rsquo;s way, not from new visuals. The screens got simpler; the system behind them got stricter.
+
+What I would do differently: involve the technicians earlier in the component work. They knew the edge cases — refunds, voids, offline moments — that only appear after a year of real use, and a few of those surfaced later than they should have.

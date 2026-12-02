@@ -1,0 +1,133 @@
+---
+title: "MUGIL IoT Monitoring"
+slug: "iot"
+order: 1
+client: "VVASAI Software Solutions"
+role: "UI/UX Designer"
+year: "2025"
+timeline: "6 months"
+team: "1 designer · 3 engineers · 1 product manager"
+platform: "Mobile app — iOS & Android"
+domain: "Healthcare · IoT"
+cover: "/covers/iot.svg"
+summary: "A mobile monitoring experience for 500+ hospital sensors, designed so staff can spot a failing unit at a glance and act before it becomes an incident."
+outcome: "500+ sensors across buildings, floors, and rooms brought into a single monitoring view."
+tags: ["IoT", "Healthcare", "Mobile", "Dashboards"]
+status: "published"
+---
+
+## The problem
+
+Hospitals run on sensors. Temperature, humidity, pressure, gas, power — hundreds of small devices that quietly keep critical environments stable. At this client, those devices were monitored the old way: manual rounds, scattered readouts, and a spreadsheet that was already out of date by the time anyone opened it.
+
+With **500+ sensors spread across buildings, floors, and rooms**, the real problem wasn't collecting data. It was *noticing*. A failing unit produced a number somewhere in a list. Nothing told a nurse or a facility technician that this specific room was drifting out of range, right now, and needed attention.
+
+<Callout label="The brief in one line">
+Design a mobile experience where a person can open the app, understand the state of the entire estate in seconds, and know exactly what to do next.
+</Callout>
+
+## Who it was for
+
+<Draft>
+Confirm the actual roles and how many people used each one. My working assumption from the brief: **facility / biomedical technicians** who respond to faults, **ward and nursing staff** who need to know whether their area is safe, and **hospital administrators** who need an overview without the detail. Replace or correct this before publishing.
+</Draft>
+
+These three groups wanted opposite things from the same screen. Technicians needed depth and history. Ward staff needed a single green-or-red answer. Administrators needed totals and trends. The design had to serve all three without becoming three separate apps.
+
+## Research and framing
+
+<Draft>
+Add what you actually did here — site visits, interviews, shadowing a technician on rounds, reviewing the existing system, competitor scan. Even two or three conversations are worth describing. Recruiters read this section to judge whether you talk to users at all.
+</Draft>
+
+What the research pointed to was a **hierarchy problem, not a data problem**. People think about hospitals spatially: *this building, this floor, this ward, this room*. The old system was organised by device ID. That mismatch — device-centric data, place-centric humans — was the root of most confusion.
+
+<Figure
+  alt="Information architecture: Building → Floor → Room → Sensor, with a cross-cutting Alerts layer"
+  caption="The spatial hierarchy that replaced device-ID navigation."
+/>
+
+## Constraints that shaped the design
+
+- **Real-time data, imperfect networks.** Hospital Wi-Fi drops in stairwells and basements. The interface had to show *last updated* honestly rather than pretending a stale value was live.
+- **Alert fatigue is a safety issue.** If everything is red, nothing is. Severity had to be earned, not sprayed across the screen.
+- **Glanceable under pressure.** A technician checking a sensor while walking a corridor gets maybe two seconds. Hierarchy had to survive that.
+- **Accessibility was non-negotiable.** Status could never be communicated by colour alone — not for colour-blind users, not on a cracked phone screen in bad light.
+- **Role-based visibility.** Not everyone should see every building, and not everyone should be able to acknowledge an alert.
+
+## Designing for the glance
+
+The core decision was to make the **sensor card** carry the entire status story in one unit: a clear state label, an icon that repeats the meaning, a colour that reinforces it, the current reading, and a timestamp.
+
+<Figure
+  alt="Sensor card anatomy: state label, icon, colour, reading, timestamp, and trend"
+  caption="Colour, icon, and text always agree — so the state survives colour-blindness, glare, and screenshots."
+/>
+
+Three states, three weights:
+
+- **Healthy** — quiet. Present but visually recessive, so it never competes for attention.
+- **Warning** — amber, with the specific reading that triggered it.
+- **Critical** — the only element allowed to move, pulse, or break the grid.
+
+<Callout label="Design principle" tone="warning">
+A screen where everything shouts is a screen where nothing is heard. Most of the interface had to be deliberately boring so the one critical alert could not be missed.
+</Callout>
+
+## Handling an alert
+
+An alert is not a notification — it is a short, high-stakes workflow. The design mapped it end to end:
+
+<Steps
+  items={[
+    { title: "Notice", body: "A push notification or an in-app critical state, with the room and the reading — enough to judge urgency before opening anything." },
+    { title: "Locate", body: "One tap lands on the sensor detail, already scoped to its building, floor, and room. No hunting." },
+    { title: "Understand", body: "Current reading against its safe range, plus a short history, so the person knows whether this is a blip or a trend." },
+    { title: "Acknowledge", body: "An explicit acknowledgement step, so the team can see who is handling it and avoid two people responding to the same fault." },
+    { title: "Resolve", body: "A clear resolved state that returns the sensor to quiet, and records the event for review." }
+  ]}
+/>
+
+<Figure
+  alt="Alert lifecycle: notice → locate → understand → acknowledge → resolve"
+  caption="The alert flow, designed to be completed one-handed while walking."
+/>
+
+## Building the system
+
+Because this was a mobile product with many repeated states, I built the UI as a small design system rather than a set of screens: a sensor card with all its variants, a status token set, list and detail templates, and defined empty, loading, offline, and error states.
+
+<Figure
+  alt="Component library: sensor cards, status tokens, alert rows, empty and error states"
+  caption="Components and states — including the ones nobody designs until they break."
+/>
+
+<Draft>
+Add the actual component list and whether you shipped a Figma library, tokens, or documented specs for developers. If you wrote handoff documentation, mention it — it is a differentiator at your experience level.
+</Draft>
+
+## What we learned from testing
+
+<Draft>
+Describe any usability testing you ran. The most valuable detail is always **what users got wrong** and what you changed as a result. If testing was informal (colleague walkthroughs, stakeholder review), say that honestly — it still counts, and it is more credible than an unsupported claim.
+</Draft>
+
+## Outcome
+
+<Outcome
+  items={[
+    { value: "500+", label: "Sensors brought into a single monitoring view" },
+    { value: "4", label: "Levels of spatial hierarchy — building to sensor" },
+    { value: "1", label: "Glanceable status system replacing manual rounds" }
+  ]}
+/>
+
+<Draft>
+Replace the placeholder metrics above with anything you can measure or defend: time to acknowledge an alert, number of buildings or wards onboarded, reduction in manual checks, adoption after launch. Qualitative outcomes are fine too — just be specific and honest.
+</Draft>
+
+## Reflection
+
+The hardest part of this project was not the UI. It was resisting the urge to show everything. Early versions were dense and impressive in a review, and useless in a corridor. The turning point was accepting that **the app&rsquo;s job was to hide 95% of the data** and surface only what changes a decision.
+
+If I did it again, I would push earlier for a shared definition of severity with the clinical team. We spent time negotiating what counted as critical *after* the visuals existed, which meant reworking states late.
