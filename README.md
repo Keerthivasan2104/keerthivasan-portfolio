@@ -100,8 +100,22 @@ Export at 2× and keep one consistent aspect ratio per project (16:10 recommende
 Live at **https://keerthivasan-portfolio-ten.vercel.app** (Vercel project
 `keerthivasan2104s-projects/keerthivasan-portfolio`).
 
+The source lives in a **private GitHub repo**,
+[`Keerthivasan2104/keerthivasan-portfolio`](https://github.com/Keerthivasan2104/keerthivasan-portfolio),
+and Vercel's GitHub app is connected to it. Vercel builds automatically:
+
+| Git event | Result |
+|---|---|
+| Push to `main` | Production deployment, aliased to the production domain |
+| Pull request / other branch | Preview deployment with its own URL |
+
+No GitHub Actions workflow is involved — Vercel's own Git integration does the
+build, so there are no secrets or CI config to maintain.
+
 ```bash
-vercel --prod        # deploy the current directory to production
+git push                # deploy production (main)
+npm run deploy          # optional: CLI deploy, same as `vercel --prod --yes`
+npm run deploy:preview  # optional: CLI preview deploy
 ```
 
 `site.url` in `lib/site.ts` already points at the production domain, so
