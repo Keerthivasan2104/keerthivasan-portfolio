@@ -1,25 +1,19 @@
 import type { Metadata } from "next";
-import { Archivo, Source_Serif_4 } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { site } from "@/lib/site";
 
-/*
- * Archivo carries the interface: a grotesque drawn for signage and
- * wayfinding, with a width axis we use to compress the display sizes.
- * Source Serif 4 is reserved for long-form case-study reading.
- */
-const archivo = Archivo({
+const geistSans = Geist({
   subsets: ["latin"],
-  variable: "--font-archivo",
-  axes: ["wdth"],
+  variable: "--font-geist-sans",
   display: "swap",
 });
 
-const sourceSerif = Source_Serif_4({
+const geistMono = Geist_Mono({
   subsets: ["latin"],
-  variable: "--font-source-serif",
+  variable: "--font-geist-mono",
   display: "swap",
 });
 
@@ -68,7 +62,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${archivo.variable} ${sourceSerif.variable}`}
+      className={`${geistSans.variable} ${geistMono.variable}`}
     >
       <body className="antialiased">
         <script
@@ -76,6 +70,9 @@ export default function RootLayout({
             __html: `(function(){try{var s=localStorage.getItem("theme");var d=s?s==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;if(d){document.documentElement.classList.add("dark");document.documentElement.style.colorScheme="dark";}}catch(e){}})();`,
           }}
         />
+        <noscript>
+          <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-accent-deep focus:px-4 focus:py-2 focus:text-sm focus:text-white"

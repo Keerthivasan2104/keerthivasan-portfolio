@@ -3,74 +3,124 @@ import Link from "next/link";
 import type { CaseStudyMeta } from "@/lib/content";
 import { getProjectTheme } from "@/lib/project-theme";
 
-/**
- * Each project is set as a plate and a specimen: a caption column that
- * carries the argument, and the interface itself running off the edge.
- */
-export function ProjectPanel({ study }: { study: CaseStudyMeta }) {
+export function ProjectPanel({
+  study,
+  index,
+}: {
+  study: CaseStudyMeta;
+  index: number;
+}) {
   const theme = getProjectTheme(study.slug);
   const visual =
     theme.detail ??
     (study.cover
       ? { src: study.cover, width: 1600, height: 889 }
       : { src: "", width: 1600, height: 889 });
+  const isWide = visual.width / visual.height > 1.4;
 
   return (
     <Link
       href={`/work/${study.slug}`}
       aria-label={`Read the ${study.title} case study`}
-      className="group relative block overflow-hidden rounded-[1.75rem] md:rounded-[2.25rem]"
+      className="group relative block overflow-hidden rounded-[2rem] p-6 transition-shadow duration-500 md:rounded-[2.5rem] md:p-10 lg:p-12"
       style={{ backgroundColor: theme.panel, color: theme.ink }}
     >
-      <div
-        aria-hidden
-        className="grain pointer-events-none absolute inset-0 opacity-[0.05]"
-      />
+      <div className="grain pointer-events-none absolute inset-0 opacity-[0.06]" />
 
-      <div className="relative grid lg:grid-cols-[minmax(0,23rem)_minmax(0,1fr)]">
-        <div className="flex flex-col p-6 md:p-9 lg:border-r lg:border-white/15 lg:p-10">
+      <div className="relative">
+        <div className="flex flex-wrap items-start justify-between gap-5">
           <div>
-            <p className="text-sm" style={{ color: theme.soft }}>
-              {study.domain.replace(" · ", ", ")}
+            <p
+              className="font-mono text-[0.6875rem] uppercase tracking-[0.18em]"
+              style={{ color: theme.soft }}
+            >
+              {String(index + 1).padStart(2, "0")} — {study.domain}
             </p>
-            <h3 className="mt-2 display-lg" style={{ color: theme.ink }}>
+            <h3 className="mt-3 max-w-2xl display-lg" style={{ color: theme.ink }}>
               {study.title}
             </h3>
+          </div>
+
+          <span
+            className="hidden rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-medium backdrop-blur-sm md:inline-flex"
+            style={{ color: theme.ink }}
+          >
+            Case study ↗
+          </span>
+        </div>
+
+        <div className="relative mt-10 md:mt-14">
+          <div className="mx-auto w-fit max-w-full overflow-hidden rounded-2xl border border-white/15 bg-white/[0.97] p-2.5 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.65)] md:rounded-3xl md:p-4">
+            {visual.src ? (
+              <Image
+                src={visual.src}
+                alt={`${study.title} screens`}
+                width={visual.width}
+                height={visual.height}
+                sizes="(max-width: 768px) 100vw, 1200px"
+                className={`h-auto w-full rounded-xl ${
+                  isWide ? "" : "max-w-2xl"
+                } transition-transform duration-[1.2s] ease-out group-hover:scale-[1.015]`}
+              />
+            ) : null}
+          </div>
+        </div>
+
+        <div className="mt-12 flex flex-col gap-6 border-t border-white/15 pt-7 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-xl">
             <p
-              className="mt-4 max-w-md text-[0.9375rem] leading-relaxed"
+              className="text-sm leading-relaxed md:text-[0.9375rem]"
               style={{ color: theme.soft }}
             >
               {study.summary}
             </p>
-
-            <span
-              aria-hidden
-              className="mt-7 block h-[3px] w-10 bg-accent-deep"
-            />
-            <p
-              className="mt-4 max-w-md text-[0.9375rem] font-medium leading-relaxed"
-              style={{ color: theme.ink }}
-            >
+            <p className="mt-3 text-sm font-medium" style={{ color: theme.ink }}>
               {study.outcome}
             </p>
+
+            <div className="mt-5 flex flex-wrap gap-2">
+              {study.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="rounded-full border border-white/20 bg-white/5 px-3 py-1 text-[0.6875rem] font-medium"
+                  style={{
+                    borderColor: "rgba(255,255,255,0.22)",
+                    color: theme.ink,
+                  }}
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
           </div>
 
-          <span className="mt-8 inline-block w-fit border-b border-current pb-1 text-sm font-semibold">
-            Read the case study
+          <span className="inline-flex w-fit items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#0b0b0c] transition-transform duration-300 group-hover:-translate-y-0.5">
+            View case study
+            <span
+              aria-hidden
+              className="transition-transform duration-300 group-hover:translate-x-1"
+            >
+              ↗
+            </span>
           </span>
         </div>
+      </div>
 
-        <div className="relative flex items-end justify-end">
-          {visual.src ? (
-            <Image
-              src={visual.src}
-              alt={`${study.title} interface screens`}
-              width={visual.width}
-              height={visual.height}
-              sizes="(max-width: 1024px) 100vw, 60vw"
-              className="h-auto w-full transition-transform duration-[1.2s] ease-out group-hover:scale-[1.015]"
-            />
-          ) : null}
+      <div
+        aria-hidden
+        className="marquee relative mt-10 -mx-6 overflow-hidden border-t border-white/15 pt-5 md:-mx-10 lg:-mx-12"
+      >
+        <div className="marquee-track">
+          {[...theme.strip, ...theme.strip].map((word, i) => (
+            <span
+              key={`${word}-${i}`}
+              className="flex shrink-0 items-center gap-8 pr-8 text-[0.6875rem] font-semibold uppercase tracking-[0.18em] whitespace-nowrap"
+              style={{ color: theme.soft }}
+            >
+              {word}
+              <span aria-hidden className="h-1 w-1 rounded-full bg-current" />
+            </span>
+          ))}
         </div>
       </div>
     </Link>

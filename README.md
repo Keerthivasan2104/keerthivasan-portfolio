@@ -24,7 +24,7 @@ npm run typecheck  # TypeScript only
 | Theme toggle | `components/ui/ThemeToggle.tsx` |
 | Reusable UI | `components/ui/` |
 | Case-study blocks (`Figure`, `Callout`, `Outcome`…) | `components/case-study/blocks.tsx` |
-| Project panel colours | `lib/project-theme.ts` |
+| Project panel colours + marquee words | `lib/project-theme.ts` |
 | All-projects page (`/work`) | `app/work/page.tsx` |
 | Home project panels | `components/work/ProjectPanel.tsx` |
 | Floating pill nav + mobile menu | `components/site/Nav.tsx` |
@@ -42,10 +42,8 @@ All colours are tokens in `app/globals.css` — `html.dark` overrides them, so
 components almost never need `dark:` classes.
 
 The site uses a vivid orange accent (`--color-accent-deep`) with near-black text
-on filled buttons. Display type is Archivo, compressed with its width axis so
-headings carry a signage-like density; case-study body copy is Source Serif 4 for
-sustained reading. Each project has its own panel colour in
-`lib/project-theme.ts` (teal for IoT, green for POS).
+on filled buttons, and bold Geist for display headings. Each project also has its
+own panel colour in `lib/project-theme.ts` (teal for IoT, green for POS).
 
 ## Editing a case study
 
@@ -89,8 +87,8 @@ while you gather screenshots.
 
 Drop a new `.mdx` file into `content/work/` with the frontmatter above and give
 it an `order`. It appears automatically on the home page and on `/work`, and gets
-a coloured hero + next-project card. To give it its own colour and panel
-screenshot, add an entry for its `slug` in `lib/project-theme.ts`.
+a coloured hero + next-project card. To give it its own colour and marquee words,
+add an entry for its `slug` in `lib/project-theme.ts`.
 
 ## Adding images
 

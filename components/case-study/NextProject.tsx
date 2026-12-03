@@ -18,7 +18,7 @@ export function NextProject({ study }: { study: CaseStudy }) {
         <div className="relative flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div className="max-w-xl">
             <p
-              className="text-sm font-medium"
+              className="text-[0.6875rem] font-semibold uppercase tracking-[0.18em]"
               style={{ color: theme.soft }}
             >
               Next case study
@@ -32,8 +32,16 @@ export function NextProject({ study }: { study: CaseStudy }) {
             >
               {study.meta.summary}
             </p>
-            <span className="mt-6 inline-flex items-center rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#0b0b0c]">
+            <span
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#0b0b0c] transition-transform duration-300 group-hover:-translate-y-0.5"
+            >
               Read the case study
+              <span
+                aria-hidden
+                className="transition-transform duration-300 group-hover:translate-x-1"
+              >
+                ↗
+              </span>
             </span>
           </div>
 

@@ -15,7 +15,7 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#eff0ed",
+          background: "#f4f4f5",
           padding: "72px",
         }}
       >
@@ -25,7 +25,7 @@ export default function OpengraphImage() {
             alignItems: "center",
             gap: 16,
             fontSize: 24,
-            color: "#5c615d",
+            color: "#5f5f68",
           }}
         >
           <div
@@ -52,7 +52,7 @@ export default function OpengraphImage() {
               fontWeight: 700,
               lineHeight: 1.02,
               letterSpacing: "-0.045em",
-              color: "#0d0f0e",
+              color: "#0b0b0c",
               maxWidth: 960,
             }}
           >
@@ -64,10 +64,10 @@ export default function OpengraphImage() {
               alignItems: "center",
               gap: 18,
               fontSize: 26,
-              color: "#5c615d",
+              color: "#5f5f68",
             }}
           >
-            <span style={{ color: "#0d0f0e", fontWeight: 600 }}>{site.role}</span>
+            <span style={{ color: "#0b0b0c", fontWeight: 600 }}>{site.role}</span>
             <span style={{ color: "#ff5a1f" }}>/</span>
             <span>Healthcare IoT · HRTech · Retail</span>
           </div>
@@ -78,10 +78,10 @@ export default function OpengraphImage() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            borderTop: "1px solid #daddd8",
+            borderTop: "1px solid #e2e2e6",
             paddingTop: 28,
             fontSize: 22,
-            color: "#5c615d",
+            color: "#5f5f68",
           }}
         >
           <span>{site.email}</span>
