@@ -24,6 +24,11 @@ npm run typecheck  # TypeScript only
 | Theme toggle | `components/ui/ThemeToggle.tsx` |
 | Reusable UI | `components/ui/` |
 | Case-study blocks (`Figure`, `Callout`, `Outcome`…) | `components/case-study/blocks.tsx` |
+| Project panel colours + marquee words | `lib/project-theme.ts` |
+| All-projects page (`/work`) | `app/work/page.tsx` |
+| Home project panels | `components/work/ProjectPanel.tsx` |
+| Floating pill nav + mobile menu | `components/site/Nav.tsx` |
+| Big dark footer / Let’s Connect | `components/site/Footer.tsx` |
 | Images | `public/` |
 | Portrait | `public/portrait.jpg` |
 | Animated 3D backdrop (canvas, no dependencies) | `components/visual/AnimatedBackdrop.tsx` |
@@ -36,6 +41,10 @@ choice in `localStorage`. First-time visitors follow `prefers-color-scheme`.
 All colours are tokens in `app/globals.css` — `html.dark` overrides them, so
 components almost never need `dark:` classes.
 
+The site uses a vivid orange accent (`--color-accent-deep`) with near-black text
+on filled buttons, and bold Geist for display headings. Each project also has its
+own panel colour in `lib/project-theme.ts` (teal for IoT, green for POS).
+
 ## Editing a case study
 
 Each file in `content/work/` is Markdown with a small metadata header:
@@ -44,7 +53,7 @@ Each file in `content/work/` is Markdown with a small metadata header:
 ---
 title: "MUGIL IoT Monitoring"
 slug: "iot"            # becomes /work/iot
-order: 1               # position on the home page
+order: 1               # position on the home page and /work
 domain: "Healthcare · IoT"
 cover: "/covers/iot-cover.jpg"
 summary: "One or two sentences shown on cards."
@@ -73,6 +82,13 @@ Available blocks inside the body:
 
 `Figure` with no `src` renders a labelled placeholder — safe to leave in place
 while you gather screenshots.
+
+## Adding another project
+
+Drop a new `.mdx` file into `content/work/` with the frontmatter above and give
+it an `order`. It appears automatically on the home page and on `/work`, and gets
+a coloured hero + next-project card. To give it its own colour and marquee words,
+add an entry for its `slug` in `lib/project-theme.ts`.
 
 ## Adding images
 

@@ -15,7 +15,7 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#faf9f6",
+          background: "#f4f4f5",
           padding: "72px",
         }}
       >
@@ -25,7 +25,7 @@ export default function OpengraphImage() {
             alignItems: "center",
             gap: 16,
             fontSize: 24,
-            color: "#5f6b6a",
+            color: "#5f5f68",
           }}
         >
           <div
@@ -48,29 +48,28 @@ export default function OpengraphImage() {
         >
           <div
             style={{
-              fontSize: 68,
-              lineHeight: 1.05,
-              letterSpacing: "-0.03em",
-              color: "#0f1412",
-              maxWidth: 900,
+              fontSize: 72,
+              fontWeight: 700,
+              lineHeight: 1.02,
+              letterSpacing: "-0.045em",
+              color: "#0b0b0c",
+              maxWidth: 960,
             }}
           >
-            I design complex enterprise products that people can actually use.
+            {site.name}
           </div>
           <div
             style={{
               display: "flex",
               alignItems: "center",
               gap: 18,
-              fontSize: 24,
-              color: "#5f6b6a",
+              fontSize: 26,
+              color: "#5f5f68",
             }}
           >
-            <span style={{ color: "#0f1412", fontWeight: 600 }}>
-              {site.name}
-            </span>
-            <span style={{ color: "#c8cfcd" }}>/</span>
-            <span>{site.disciplines}</span>
+            <span style={{ color: "#0b0b0c", fontWeight: 600 }}>{site.role}</span>
+            <span style={{ color: "#ff5a1f" }}>/</span>
+            <span>Healthcare IoT · HRTech · Retail</span>
           </div>
         </div>
 
@@ -79,14 +78,14 @@ export default function OpengraphImage() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            borderTop: "1px solid #e4e7e4",
+            borderTop: "1px solid #e2e2e6",
             paddingTop: 28,
             fontSize: 22,
-            color: "#5f6b6a",
+            color: "#5f5f68",
           }}
         >
           <span>{site.email}</span>
-          <span style={{ color: "#0b4f6c" }}>{site.url.replace("https://", "")}</span>
+          <span style={{ color: "#c2410c" }}>{site.url.replace("https://", "")}</span>
         </div>
       </div>
     ),

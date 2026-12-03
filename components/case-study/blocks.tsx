@@ -23,7 +23,7 @@ export function Figure({
   return (
     <figure className="my-10">
       <div
-        className={`relative overflow-hidden rounded-2xl border border-line bg-surface ${
+        className={`relative overflow-hidden rounded-[1.5rem] border border-line bg-surface ${
           contain
             ? ""
             : "bg-[radial-gradient(circle_at_20%_20%,var(--color-accent-soft),transparent_60%)]"
@@ -76,7 +76,7 @@ export function Callout({
 
   return (
     <aside
-      className={`my-10 rounded-r-xl border-l-2 ${border} bg-surface py-5 pl-6 pr-5`}
+      className={`my-10 rounded-r-2xl border-l-[3px] ${border} bg-surface py-5 pl-6 pr-5`}
     >
       {label ? <p className="eyebrow mb-2">{label}</p> : null}
       <div className="text-[1.0625rem] leading-relaxed text-ink">{children}</div>
@@ -101,11 +101,11 @@ export function BeforeAfter({
 }) {
   return (
     <div className="my-10 grid gap-4 md:grid-cols-2">
-      <div className="rounded-2xl border border-line bg-surface p-4">
+      <div className="rounded-[1.5rem] border border-line bg-surface p-4">
         <p className="eyebrow mb-3 text-danger">{beforeLabel}</p>
         {before}
       </div>
-      <div className="rounded-2xl border border-line bg-surface p-4">
+      <div className="rounded-[1.5rem] border border-line bg-surface p-4">
         <p className="eyebrow mb-3 text-success">{afterLabel}</p>
         {after}
       </div>
@@ -123,10 +123,10 @@ export function Outcome({
   items: { value: string; label: string }[];
 }) {
   return (
-    <div className="my-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+    <div className="my-10 grid gap-px overflow-hidden rounded-[1.5rem] border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
       {items.map((item) => (
         <div key={item.label} className="bg-surface px-6 py-6">
-          <p className="font-display text-3xl leading-none text-accent">
+          <p className="font-display text-3xl font-bold leading-none tracking-tight text-accent">
             {item.value}
           </p>
           <p className="mt-2 text-xs leading-relaxed text-muted">{item.label}</p>
@@ -146,7 +146,7 @@ export function Steps({
   items: { title: string; body: ReactNode }[];
 }) {
   return (
-    <ol className="my-10 flex list-none flex-col gap-px overflow-hidden rounded-2xl border border-line bg-line">
+    <ol className="my-10 flex list-none flex-col gap-px overflow-hidden rounded-[1.5rem] border border-line bg-line">
       {items.map((item, i) => (
         <li key={item.title} className="bg-surface px-6 py-5">
           <div className="flex gap-4">
@@ -178,7 +178,7 @@ export function TwoCol({
   return (
     <div className="my-10 grid gap-8 md:grid-cols-[1.4fr_1fr]">
       <div>{children}</div>
-      <aside className="rounded-2xl border border-line bg-surface p-5 text-sm leading-relaxed text-muted">
+      <aside className="rounded-[1.5rem] border border-line bg-surface p-5 text-sm leading-relaxed text-muted">
         {aside}
       </aside>
     </div>

@@ -19,7 +19,13 @@ export const site = {
 } as const;
 
 export const nav = [
-  { label: "Work", href: "/#work" },
+  { label: "About", href: "/about" },
+  { label: "All Projects", href: "/work" },
+] as const;
+
+export const footerNav = [
+  { label: "Home", href: "/" },
+  { label: "Projects", href: "/work" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ] as const;

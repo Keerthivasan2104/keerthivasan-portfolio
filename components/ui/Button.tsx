@@ -4,13 +4,13 @@ import type { ReactNode } from "react";
 type Variant = "primary" | "secondary" | "ghost";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-full text-sm font-medium transition-all duration-200";
+  "inline-flex items-center justify-center gap-2 rounded-full text-sm font-semibold transition-all duration-200";
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-accent-deep px-5 py-2.5 text-white hover:bg-accent-strong hover:-translate-y-px",
+    "bg-accent-deep px-6 py-3.5 text-on-accent hover:-translate-y-0.5 hover:bg-[#ff6f3c]",
   secondary:
-    "border border-line bg-surface px-5 py-2.5 text-ink hover:border-ink/25",
+    "border border-line bg-surface px-6 py-3.5 text-ink hover:-translate-y-0.5 hover:border-ink/25",
   ghost: "px-1 py-1 text-ink underline-offset-4 hover:underline",
 };
 
