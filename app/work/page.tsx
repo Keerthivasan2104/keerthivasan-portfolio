@@ -22,7 +22,7 @@ export default function WorkPage() {
           <AvailabilityBadge />
           <p className="eyebrow mt-7">Selected work</p>
           <h1 className="mt-4 display-hero text-ink">
-            Projects &amp;
+            Projects &amp;{" "}
             <br />
             case studies
           </h1>

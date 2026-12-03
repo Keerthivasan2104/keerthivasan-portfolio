@@ -130,7 +130,7 @@ export default function HomePage() {
           </h1>
 
           <div
-            className="hero-fade mt-10 grid gap-8 md:grid-cols-[1.15fr_1fr] md:items-end"
+            className="hero-fade mt-10 max-w-2xl"
             style={{ animationDelay: "240ms" }}
           >
             <p className="max-w-xl text-[1.0625rem] leading-relaxed text-muted md:text-lg">
@@ -139,7 +139,7 @@ export default function HomePage() {
               workflows across healthcare IoT, HRTech, and retail.
             </p>
 
-            <div className="flex flex-wrap gap-3 md:justify-end">
+            <div className="mt-8 flex flex-wrap gap-3">
               <Button href={site.resume} download>
                 Download résumé
                 <span aria-hidden>↓</span>
