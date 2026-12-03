@@ -170,7 +170,7 @@ export function Nav() {
               onClick={() => setOpen(false)}
               className="flex items-center justify-center rounded-full border border-line bg-surface px-5 py-3.5 text-sm font-medium text-ink"
             >
-              Download résumé ↓
+              Download résumé
             </a>
           </div>
         </div>

@@ -61,11 +61,11 @@ export default async function CaseStudyPage({ params }: PageProps) {
             </Link>
 
             <p
-              className="mt-10 font-mono text-[0.6875rem] uppercase tracking-[0.18em]"
+              className="mt-10 text-sm"
               style={{ color: theme.soft }}
             >
-              {study.meta.domain}
-              {study.meta.year ? ` · ${study.meta.year}` : ""}
+              {study.meta.domain.replace(" · ", ", ")}
+              {study.meta.year ? `, ${study.meta.year}` : ""}
             </p>
 
             <h1 className="mt-4 max-w-4xl display-xl" style={{ color: theme.ink }}>
@@ -113,7 +113,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
 
       <div className="shell mt-12 grid gap-12 md:mt-16 md:grid-cols-[15rem_minmax(0,1fr)] md:gap-16">
         <aside className="md:sticky md:top-28 md:self-start">
-          <div className="rounded-2xl border border-line bg-surface p-5">
+          <div className="border-y border-line py-5">
             <MetaGrid
               items={[
                 { label: "Client", value: study.meta.client },
@@ -126,8 +126,9 @@ export default async function CaseStudyPage({ params }: PageProps) {
             />
           </div>
 
-          <div className="mt-5 rounded-2xl bg-accent-soft p-5">
-            <p className="text-sm leading-relaxed text-ink/80">
+          <div className="mt-6 border-t border-line pt-5">
+            <span aria-hidden className="block h-[3px] w-8 bg-accent-deep" />
+            <p className="mt-4 text-sm leading-relaxed text-muted">
               Want the full walkthrough? I&rsquo;m happy to talk through the
               decisions behind this project.
             </p>
@@ -135,9 +136,9 @@ export default async function CaseStudyPage({ params }: PageProps) {
               href={`mailto:${site.email}?subject=${encodeURIComponent(
                 `Question about ${study.meta.title}`,
               )}`}
-              className="mt-3 inline-block text-sm font-semibold text-accent underline-offset-4 hover:underline"
+              className="mt-3 inline-block text-sm font-semibold text-accent underline underline-offset-4 decoration-transparent transition-colors hover:decoration-current"
             >
-              Ask me about it →
+              Ask me about it
             </a>
           </div>
         </aside>

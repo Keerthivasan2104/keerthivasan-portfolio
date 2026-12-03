@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
 import { AvailabilityBadge } from "@/components/ui/AvailabilityBadge";
-import { Reveal } from "@/components/ui/Reveal";
 import { CopyEmail } from "@/components/site/CopyEmail";
 import { AnimatedBackdrop } from "@/components/visual/AnimatedBackdrop";
 
@@ -27,106 +26,89 @@ export default function ContactPage() {
 
       <div className="shell relative grid gap-12 pt-12 md:grid-cols-[1.15fr_1fr] md:gap-16 md:pt-20">
         <div>
-          <Reveal>
-            <AvailabilityBadge />
-            <p className="eyebrow mt-7">Contact</p>
-            <h1 className="mt-4 display-hero text-ink">Let&rsquo;s talk.</h1>
-            <p className="mt-6 max-w-lg text-[1.0625rem] leading-relaxed text-muted">
-              The fastest way to reach me is email — I read everything and usually
-              reply within a day. Tell me what you&rsquo;re building, what&rsquo;s
-              broken, or what role you&rsquo;re hiring for.
+          <AvailabilityBadge />
+          <h1 className="mt-7 display-hero text-ink">Let&rsquo;s talk.</h1>
+          <p className="mt-6 max-w-lg text-[1.0625rem] leading-relaxed text-muted">
+            The fastest way to reach me is email — I read everything and usually
+            reply within a day. Tell me what you&rsquo;re building, what&rsquo;s
+            broken, or what role you&rsquo;re hiring for.
+          </p>
+
+          <div className="mt-10 border-t border-line pt-6">
+            <CopyEmail email={site.email} />
+            <p className="mt-4 text-sm text-muted">
+              Or copy it manually if your mail client is being difficult.
             </p>
-          </Reveal>
+          </div>
 
-          <Reveal delay={100}>
-            <div className="mt-10 rounded-[1.75rem] border border-line bg-surface p-6 md:p-8">
-              <p className="eyebrow">Email</p>
-              <div className="mt-4">
-                <CopyEmail email={site.email} />
+          <dl className="mt-10 border-t border-line">
+            {details.map((item) => (
+              <div
+                key={item.label}
+                className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line py-4"
+              >
+                <dt className="text-sm text-muted">{item.label}</dt>
+                <dd className="text-sm font-medium text-ink">
+                  {item.href ? (
+                    <a
+                      href={item.href}
+                      className="underline-offset-4 hover:text-accent hover:underline"
+                      {...(item.external
+                        ? { target: "_blank", rel: "noopener noreferrer" }
+                        : {})}
+                    >
+                      {item.value}
+                    </a>
+                  ) : (
+                    item.value
+                  )}
+                </dd>
               </div>
-              <p className="mt-4 text-xs text-muted">
-                Or copy it manually if your mail client is being difficult.
-              </p>
-            </div>
-          </Reveal>
-
-          <Reveal delay={160}>
-            <dl className="mt-5 overflow-hidden rounded-[1.75rem] border border-line bg-surface">
-              {details.map((item) => (
-                <div
-                  key={item.label}
-                  className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line px-6 py-4 last:border-b-0"
-                >
-                  <dt className="eyebrow">{item.label}</dt>
-                  <dd className="text-sm font-medium text-ink">
-                    {item.href ? (
-                      <a
-                        href={item.href}
-                        className="underline-offset-4 hover:text-accent hover:underline"
-                        {...(item.external
-                          ? { target: "_blank", rel: "noopener noreferrer" }
-                          : {})}
-                      >
-                        {item.value}
-                        {item.external ? " ↗" : ""}
-                      </a>
-                    ) : (
-                      item.value
-                    )}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </Reveal>
+            ))}
+          </dl>
         </div>
 
-        <Reveal delay={120}>
-          <div className="relative overflow-hidden rounded-[2rem] bg-[#0a0a0b] p-7 text-white md:p-9">
-            <div className="grain pointer-events-none absolute inset-0 opacity-[0.05]" />
-            <div className="relative">
-              <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-white/50">
-                Currently
-              </p>
-              <h2 className="mt-3 display-md text-white">
-                Open to the right problem.
-              </h2>
+        <div className="relative overflow-hidden rounded-[2rem] bg-[#0a0a0b] p-7 text-white md:p-9">
+          <div
+            aria-hidden
+            className="grain pointer-events-none absolute inset-0 opacity-[0.05]"
+          />
+          <div className="relative">
+            <h2 className="display-md text-white">Open to the right problem.</h2>
 
-              <ul className="mt-7 space-y-5">
-                {[
-                  {
-                    title: "Full-time roles",
-                    body: "UI/UX or product design in SaaS, HRTech, or enterprise software.",
-                  },
-                  {
-                    title: "Freelance projects",
-                    body: "Design systems, dashboards, or untangling an existing product.",
-                  },
-                  {
-                    title: "Not available for",
-                    body: "Unpaid trials, spec work, or anything that needs a logo by Friday.",
-                  },
-                ].map((item) => (
-                  <li
-                    key={item.title}
-                    className="border-t border-white/10 pt-5 first:border-t-0 first:pt-0"
-                  >
-                    <p className="text-sm font-semibold text-white">{item.title}</p>
-                    <p className="mt-1 text-sm leading-relaxed text-white/55">
-                      {item.body}
-                    </p>
-                  </li>
-                ))}
-              </ul>
+            <ul className="mt-7 space-y-5">
+              {[
+                {
+                  title: "Full-time roles",
+                  body: "UI/UX or product design in SaaS, HRTech, or enterprise software.",
+                },
+                {
+                  title: "Freelance projects",
+                  body: "Design systems, dashboards, or untangling an existing product.",
+                },
+                {
+                  title: "Not available for",
+                  body: "Unpaid trials, spec work, or anything that needs a logo by Friday.",
+                },
+              ].map((item) => (
+                <li
+                  key={item.title}
+                  className="border-t border-white/10 pt-5 first:border-t-0 first:pt-0"
+                >
+                  <p className="text-sm font-semibold text-white">{item.title}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-white/55">
+                    {item.body}
+                  </p>
+                </li>
+              ))}
+            </ul>
 
-              <div className="mt-7 border-t border-white/10 pt-5">
-                <p className="text-xs leading-relaxed text-white/45">
-                  Based in {site.location} · IST (UTC+5:30) · Happy to work
-                  remotely across time zones.
-                </p>
-              </div>
-            </div>
+            <p className="mt-7 border-t border-white/10 pt-5 text-sm leading-relaxed text-white/50">
+              Based in {site.location}, IST (UTC+5:30), happy to work remotely
+              across time zones.
+            </p>
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );
