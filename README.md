@@ -121,6 +121,22 @@ npm run deploy:preview  # optional: CLI preview deploy
 `site.url` in `lib/site.ts` already points at the production domain, so
 metadata, the sitemap, and robots stay correct.
 
+### Access
+
+The repo is **private**, the site is **public**. Deployment Protection is turned
+off on the Vercel project (Vercel Authentication, password protection and
+Trusted IPs are all disabled), so these open with no login:
+
+- the production domain — https://keerthivasan-portfolio-ten.vercel.app
+- per-deployment URLs (`…-<hash>-…vercel.app`)
+- preview / branch URLs (`…-git-<branch>-…vercel.app`)
+
+To lock previews down later without touching production, set Deployment
+Protection to **Standard Protection** (Project → Settings → Deployment
+Protection). Production stays public; preview URLs then require a Vercel login.
+Note that preview and deployment URLs also send `X-Robots-Tag: noindex`, so only
+the production domain is indexed.
+
 ## Before you publish
 
 See `CONTENT-GAPS.md` — it lists every placeholder that still needs real content.
