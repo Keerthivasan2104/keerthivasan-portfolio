@@ -12,10 +12,9 @@ export function ProjectPanel({
 }) {
   const theme = getProjectTheme(study.slug);
   const visual =
-    theme.detail ??
     (study.cover
       ? { src: study.cover, width: 1600, height: 889 }
-      : { src: "", width: 1600, height: 889 });
+      : theme.detail) ?? { src: "", width: 1600, height: 889 };
   const isWide = visual.width / visual.height > 1.4;
 
   return (
@@ -54,7 +53,7 @@ export function ProjectPanel({
             {visual.src ? (
               <Image
                 src={visual.src}
-                alt={`${study.title} screens`}
+                alt={`${study.title} project thumbnail`}
                 width={visual.width}
                 height={visual.height}
                 sizes="(max-width: 768px) 100vw, 1200px"
