@@ -11,11 +11,14 @@ export type ProjectTheme = {
   strip: string[];
 };
 
+/** One hard green for every project surface, instead of per-project panel colours. */
+const PANEL = "#1c6b3f";
+
 const themes: Record<string, ProjectTheme> = {
   iot: {
-    panel: "#0c5a55",
-    ink: "#f1fffd",
-    soft: "rgba(241, 255, 253, 0.68)",
+    panel: PANEL,
+    ink: "#f2fff7",
+    soft: "rgba(242, 255, 247, 0.7)",
     detail: {
       src: "/work/iot/screens-sensor.jpg",
       width: 926,
@@ -31,7 +34,7 @@ const themes: Record<string, ProjectTheme> = {
     ],
   },
   pos: {
-    panel: "#1c6b3f",
+    panel: PANEL,
     ink: "#f2fff7",
     soft: "rgba(242, 255, 247, 0.7)",
     detail: {
