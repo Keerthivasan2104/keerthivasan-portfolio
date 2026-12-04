@@ -44,111 +44,98 @@ export default async function CaseStudyPage({ params }: PageProps) {
 
   return (
     <article>
-      <header className="shell pt-4 md:pt-6">
-        <div
-          className="relative overflow-hidden rounded-[2rem] px-6 py-9 md:rounded-[2.5rem] md:px-12 md:py-14"
-          style={{ backgroundColor: theme.panel, color: theme.ink }}
+      <header className="shell pt-8 md:pt-12">
+        <Link
+          href="/work"
+          className="inline-flex items-center gap-2 text-sm font-medium text-muted transition-colors hover:text-ink"
         >
-          <div className="grain pointer-events-none absolute inset-0 opacity-[0.06]" />
+          <span aria-hidden>←</span> All projects
+        </Link>
 
-          <div className="relative">
-            <Link
-              href="/work"
-              className="inline-flex items-center gap-2 text-sm font-medium transition-opacity hover:opacity-70"
-              style={{ color: theme.soft }}
+        <p className="mt-9 text-sm text-muted">
+          {study.meta.domain.replace(" · ", ", ")}
+          {study.meta.year ? `, ${study.meta.year}` : ""}
+        </p>
+
+        <h1 className="mt-3 max-w-4xl display-xl text-ink">
+          {study.meta.title}
+        </h1>
+
+        <p className="mt-5 max-w-2xl text-[1.0625rem] leading-relaxed text-muted md:text-lg">
+          {study.meta.summary}
+        </p>
+
+        <div className="mt-6 flex flex-wrap gap-2">
+          {study.meta.tags.map((tag) => (
+            <span
+              key={tag}
+              className="rounded-full border border-line bg-surface px-3 py-1.5 text-[0.6875rem] font-medium text-muted"
             >
-              <span aria-hidden>←</span> All projects
-            </Link>
-
-            <p
-              className="mt-10 font-mono text-[0.6875rem] uppercase tracking-[0.18em]"
-              style={{ color: theme.soft }}
-            >
-              {study.meta.domain}
-              {study.meta.year ? ` · ${study.meta.year}` : ""}
-            </p>
-
-            <h1 className="mt-4 max-w-4xl display-xl" style={{ color: theme.ink }}>
-              {study.meta.title}
-            </h1>
-
-            <p
-              className="mt-6 max-w-2xl text-[1.0625rem] leading-relaxed md:text-lg"
-              style={{ color: theme.soft }}
-            >
-              {study.meta.summary}
-            </p>
-
-            <div className="mt-8 flex flex-wrap gap-2">
-              {study.meta.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-full border px-3 py-1 text-[0.6875rem] font-medium"
-                  style={{
-                    borderColor: "rgba(255,255,255,0.24)",
-                    color: theme.ink,
-                  }}
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-
-            <div className="mt-10 overflow-hidden rounded-2xl border border-white/15 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.6)] md:mt-12 md:rounded-3xl">
-              {study.meta.cover ? (
-                <Image
-                  src={study.meta.cover}
-                  alt={`${study.meta.title} cover`}
-                  width={1600}
-                  height={889}
-                  priority
-                  sizes="(max-width: 1200px) 100vw, 1200px"
-                  className="h-auto w-full"
-                />
-              ) : null}
-            </div>
-          </div>
+              {tag}
+            </span>
+          ))}
         </div>
       </header>
 
-      <div className="shell mt-12 grid gap-12 md:mt-16 md:grid-cols-[15rem_minmax(0,1fr)] md:gap-16">
-        <aside className="md:sticky md:top-28 md:self-start">
-          <div className="rounded-2xl border border-line bg-surface p-5">
-            <MetaGrid
-              items={[
-                { label: "Client", value: study.meta.client },
-                { label: "Role", value: study.meta.role },
-                { label: "Timeline", value: study.meta.timeline },
-                { label: "Team", value: study.meta.team },
-                { label: "Platform", value: study.meta.platform },
-                { label: "Year", value: study.meta.year },
-              ]}
+      <div className="shell-wide mt-9 md:mt-12">
+        <div
+          className="overflow-hidden rounded-[1.5rem] shadow-[0_40px_90px_-50px_rgba(0,0,0,0.55)] md:rounded-[2rem]"
+          style={{ backgroundColor: theme.panel }}
+        >
+          {study.meta.cover ? (
+            <Image
+              src={study.meta.cover}
+              alt={`${study.meta.title} cover`}
+              width={1600}
+              height={889}
+              priority
+              sizes="(max-width: 1440px) 100vw, 1440px"
+              className="h-auto w-full"
             />
-          </div>
+          ) : null}
+        </div>
+      </div>
 
-          <div className="mt-5 rounded-2xl bg-accent-soft p-5">
-            <p className="text-sm leading-relaxed text-ink/80">
-              Want the full walkthrough? I&rsquo;m happy to talk through the
-              decisions behind this project.
-            </p>
-            <a
-              href={`mailto:${site.email}?subject=${encodeURIComponent(
-                `Question about ${study.meta.title}`,
-              )}`}
-              className="mt-3 inline-block text-sm font-semibold text-accent underline-offset-4 hover:underline"
-            >
-              Ask me about it →
-            </a>
-          </div>
-        </aside>
+      <div className="shell mt-8 md:mt-10">
+        <div className="border-t border-line pt-5">
+          <MetaGrid
+            items={[
+              { label: "Client", value: study.meta.client },
+              { label: "Role", value: study.meta.role },
+              { label: "Timeline", value: study.meta.timeline },
+              { label: "Team", value: study.meta.team },
+              { label: "Platform", value: study.meta.platform },
+              { label: "Year", value: study.meta.year },
+            ]}
+          />
+        </div>
+      </div>
 
-        <div className="min-w-0">
+      <div className="shell mt-12 md:mt-16">
+        <div className="mx-auto max-w-4xl">
           <Mdx source={study.content} />
         </div>
       </div>
 
+      <div className="shell mt-12 md:mt-16">
+        <div className="mx-auto flex max-w-4xl flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:items-baseline sm:justify-between">
+          <p className="text-sm leading-relaxed text-muted">
+            Want the full walkthrough? I&rsquo;m happy to talk through the
+            decisions behind this project.
+          </p>
+          <a
+            href={`mailto:${site.email}?subject=${encodeURIComponent(
+              `Question about ${study.meta.title}`,
+            )}`}
+            className="shrink-0 text-sm font-semibold text-accent underline-offset-4 hover:underline"
+          >
+            Ask me about it
+          </a>
+        </div>
+      </div>
+
       {next ? (
-        <div className="mt-20 md:mt-28">
+        <div className="mt-16 md:mt-24">
           <NextProject study={next} />
         </div>
       ) : null}

@@ -5,82 +5,49 @@ import { site, skillGroups, tools } from "@/lib/site";
 import { AvailabilityBadge } from "@/components/ui/AvailabilityBadge";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
-import { Tag } from "@/components/ui/Tag";
-import { AnimatedBackdrop } from "@/components/visual/AnimatedBackdrop";
 import { ProjectPanel } from "@/components/work/ProjectPanel";
 
-/* ------------------------------------------------------------------ */
-/* Small line icons for the "how I work" cards                         */
-/* ------------------------------------------------------------------ */
-
-function GridIcon() {
+function DownloadIcon() {
   return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-5 w-5">
-      <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" />
-      <rect x="13.5" y="3.5" width="7" height="7" rx="1.5" />
-      <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" />
-      <rect x="13.5" y="13.5" width="7" height="7" rx="1.5" />
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="h-4 w-4"
+    >
+      <path d="M12 3v11" />
+      <path d="m7.5 10 4.5 4.5L16.5 10" />
+      <path d="M4.5 19.5h15" />
     </svg>
   );
 }
 
-function LayersIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" className="h-5 w-5">
-      <path d="m12 3 8.5 4.5L12 12 3.5 7.5 12 3Z" />
-      <path d="m3.5 12 8.5 4.5 8.5-4.5" />
-      <path d="m3.5 16.5 8.5 4.5 8.5-4.5" />
-    </svg>
-  );
-}
-
-function RouteIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" className="h-5 w-5">
-      <circle cx="6" cy="18" r="2.5" />
-      <circle cx="18" cy="6" r="2.5" />
-      <path d="M8.5 18h4a3 3 0 0 0 3-3V9.5" />
-      <path d="m12.5 12 3-2.5 3 2.5" />
-    </svg>
-  );
-}
-
-function BriefcaseIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" className="h-5 w-5">
-      <rect x="3" y="7" width="18" height="13" rx="2.5" />
-      <path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7" />
-      <path d="M3 12h18" />
-    </svg>
-  );
-}
-
-const aboutCards = [
+const aboutRows = [
   {
     title: "What I build",
     body: "End-to-end digital products across web, mobile, and enterprise platforms — from research and user flows through to high-fidelity interfaces and the design systems behind them.",
-    icon: GridIcon,
     href: "/work",
     meta: "See the work",
   },
   {
     title: "Background",
     body: "A business degree first, then two years designing healthcare IoT, HR platforms, and retail systems. I read a product problem as a business problem before I open Figma.",
-    icon: LayersIcon,
     href: "/about",
     meta: "More about me",
   },
   {
     title: "How I work",
     body: "Discover, define, design, validate, hand off. The same spine on every project, so decisions stay traceable and developers never have to guess what a state should do.",
-    icon: RouteIcon,
     href: "/about",
     meta: "The process",
   },
   {
     title: "Career",
     body: "UI/UX Designer at VVASAI Software Solutions, 2024–2026. Before that, a design internship at Design Monkeys working on consulting and e-commerce products.",
-    icon: BriefcaseIcon,
     href: "/about",
     meta: "Experience",
   },
@@ -93,185 +60,174 @@ const skillBlurbs = [
   "HRTech, SaaS, healthcare IoT, and retail — complex, role-based products with real consequences.",
 ];
 
+const skillIcons = [
+  <svg key="research" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" className="h-5 w-5">
+    <circle cx="11" cy="11" r="6.5" />
+    <path d="m16 16 4 4" />
+  </svg>,
+  <svg key="ui" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
+    <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
+    <path d="M3.5 9.5h17" />
+    <path d="M8 13h5" />
+  </svg>,
+  <svg key="testing" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
+    <path d="M4.5 12.5 9 17l10.5-10" />
+  </svg>,
+  <svg key="context" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
+    <path d="m12 3.5 8.5 4.5L12 12.5 3.5 8 12 3.5Z" />
+    <path d="m3.5 12.5 8.5 4.5 8.5-4.5" />
+  </svg>,
+];
+
 export default function HomePage() {
   const studies = getAllCaseStudies();
 
   return (
     <>
-      {/* ---------------------------------------------------------------- */}
-      {/* Hero                                                             */}
-      {/* ---------------------------------------------------------------- */}
-      <section className="relative isolate overflow-hidden">
-        <AnimatedBackdrop
-          className="absolute inset-x-0 top-0 h-[44rem] opacity-60 [mask-image:radial-gradient(ellipse_at_72%_38%,black,transparent_66%)] sm:opacity-80"
-          intensity={0.9}
-        />
-
-        <div className="shell relative flex min-h-[calc(100svh-4.5rem)] flex-col justify-center pb-16 pt-10 md:pb-20 md:pt-14">
-          <div className="hero-fade" style={{ animationDelay: "60ms" }}>
-            <AvailabilityBadge />
-          </div>
-
-          <h1 className="hero-name mt-7 display-hero text-ink">
-            <span className="block">Keerthivasan</span>
-            <span className="mt-2 flex items-center gap-4 md:gap-6">
-              <span className="relative block h-[0.72em] w-[1.02em] shrink-0 overflow-hidden rounded-[0.16em] bg-accent-soft ring-1 ring-black/10 dark:ring-white/15">
-                <Image
-                  src="/portrait.jpg"
-                  alt="Portrait of Keerthivasan Annadurai"
-                  fill
-                  priority
-                  sizes="(max-width: 768px) 30vw, 16vw"
-                  className="object-cover object-[50%_18%]"
-                />
+      {/* Hero */}
+      <section className="relative overflow-hidden">
+        <div className="shell pb-12 pt-6 md:pb-16 md:pt-10">
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,1.18fr)_minmax(0,0.82fr)] lg:items-start lg:gap-14">
+            <h1 className="hero-name display-hero-split text-ink">
+              <span className="flex items-center gap-4 md:gap-6">
+                <span>Keerthivasan</span>
+                <span className="relative block h-[clamp(2.75rem,7vw,6.25rem)] w-[clamp(2.75rem,7vw,6.25rem)] shrink-0 overflow-hidden rounded-[0.6rem] bg-accent-soft shadow-[0_18px_44px_-20px_rgba(0,0,0,0.55)] ring-1 ring-black/10 md:rounded-[0.8rem] dark:ring-white/15">
+                  <Image
+                    src="/portrait.jpg"
+                    alt="Portrait of Keerthivasan Annadurai"
+                    fill
+                    priority
+                    sizes="(max-width: 768px) 12vw, 10vw"
+                    className="object-cover object-[50%_18%]"
+                  />
+                </span>
               </span>
-              <span>Annadurai</span>
-            </span>
-          </h1>
+              <span className="mt-1 block">Annadurai</span>
+            </h1>
 
-          <div
-            className="hero-fade mt-10 max-w-2xl"
-            style={{ animationDelay: "240ms" }}
-          >
-            <p className="max-w-xl text-[1.0625rem] leading-relaxed text-muted md:text-lg">
-              UI/UX designer with 2+ years of experience in enterprise products —
-              designing user-centred systems that simplify complex, role-based
-              workflows across healthcare IoT, HRTech, and retail.
-            </p>
+            <div
+              className="hero-fade lg:pt-5"
+              style={{ animationDelay: "140ms" }}
+            >
+              <AvailabilityBadge />
 
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button href={site.resume} download>
-                Download résumé
-                <span aria-hidden>↓</span>
-              </Button>
-              <Button href="/work" variant="secondary">
-                See all projects
-                <span aria-hidden>↗</span>
-              </Button>
+              <p className="mt-5 max-w-lg text-[1.0625rem] leading-relaxed text-muted md:text-lg">
+                UI/UX designer with 2+ years of experience in enterprise
+                products — designing user-centred systems that simplify complex,
+                role-based workflows across healthcare IoT, HRTech, and retail.
+              </p>
+
+              <div className="mt-7 flex flex-wrap gap-3">
+                <Button href={site.resume} download>
+                  Download résumé
+                  <DownloadIcon />
+                </Button>
+                <Button href="/work" variant="secondary">
+                  See all projects
+                </Button>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ---------------------------------------------------------------- */}
-      {/* Work                                                             */}
-      {/* ---------------------------------------------------------------- */}
+      {/* Selected work */}
       <section id="work" className="scroll-mt-28 pb-16 pt-4 md:pb-24">
-        <div className="shell mb-8 flex items-end justify-between gap-4 md:mb-10">
-          <Reveal>
-            <p className="eyebrow">Selected work</p>
-            <h2 className="mt-3 display-lg text-ink">
-              Two systems, untangled.
-            </h2>
-          </Reveal>
+        <div className="shell mb-8 flex items-end justify-between gap-6 md:mb-10">
+          <div>
+            <h2 className="display-lg text-ink">Two systems, untangled.</h2>
+            <p className="mt-4 max-w-md text-[0.9375rem] leading-relaxed text-muted">
+              Both products had too many roles, too many states, and no room for
+              error. Each one ends with a number that changed.
+            </p>
+          </div>
 
-          <Reveal delay={80}>
-            <Link
-              href="/work"
-              className="hidden items-center gap-2 text-sm font-medium text-ink transition-colors hover:text-accent md:inline-flex"
-            >
-              All projects
-              <span aria-hidden>↗</span>
-            </Link>
-          </Reveal>
+          <Link
+            href="/work"
+            className="hidden shrink-0 rounded-full bg-surface px-5 py-3 text-sm font-medium text-ink shadow-[0_14px_30px_-20px_rgba(0,0,0,0.35)] transition-colors hover:text-accent-deep md:inline-flex"
+          >
+            All projects
+          </Link>
         </div>
 
         <div className="shell-wide space-y-4 md:space-y-6">
           {studies.map((study, i) => (
-            <Reveal key={study.meta.slug} delay={i * 90}>
+            <Reveal key={study.meta.slug} delay={i * 80}>
               <ProjectPanel study={study.meta} index={i} />
             </Reveal>
           ))}
         </div>
       </section>
 
-      {/* ---------------------------------------------------------------- */}
-      {/* About                                                            */}
-      {/* ---------------------------------------------------------------- */}
+      {/* About */}
       <section className="shell py-16 md:py-24">
-        <Reveal className="mx-auto max-w-2xl text-center">
-          <p className="eyebrow">About me</p>
-          <h2 className="mt-4 display-xl text-ink">
-            How I think, build &amp; deliver
-          </h2>
-          <p className="mx-auto mt-5 max-w-lg text-sm leading-relaxed text-muted">
-            I work on the products nobody wants to touch — the ones with five user
-            roles, a dozen states, and no room for a confusing screen.
-          </p>
-        </Reveal>
+        <h2 className="display-xl text-ink">
+          How I think, build &amp; deliver
+        </h2>
+        <p className="mt-5 max-w-xl text-[0.9375rem] leading-relaxed text-muted">
+          I work on the products nobody wants to touch — the ones with five user
+          roles, a dozen states, and no room for a confusing screen.
+        </p>
 
-        <div className="mt-12 grid gap-4 md:mt-14 md:grid-cols-2">
-          {aboutCards.map((card, i) => {
-            const Icon = card.icon;
-            return (
-              <Reveal key={card.title} delay={i * 70} className="h-full">
-                <Link
-                  href={card.href}
-                  className="group flex h-full flex-col rounded-[1.75rem] border border-line bg-surface p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_-32px_rgba(0,0,0,0.35)] md:p-8"
-                >
-                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-accent-soft text-accent">
-                    <Icon />
-                  </span>
-                  <h3 className="mt-6 text-lg font-semibold tracking-tight text-ink">
-                    {card.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-muted">
-                    {card.body}
-                  </p>
-                  <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-xs font-semibold uppercase tracking-[0.12em] text-accent">
-                    {card.meta}
-                    <span
-                      aria-hidden
-                      className="transition-transform duration-300 group-hover:translate-x-1"
-                    >
-                      →
-                    </span>
-                  </span>
-                </Link>
-              </Reveal>
-            );
-          })}
+        <div className="mt-10 overflow-hidden rounded-[2rem] border border-line bg-surface md:mt-12">
+          {aboutRows.map((row, i) => (
+            <Link
+              key={row.title}
+              href={row.href}
+              className={`group grid gap-2 px-5 py-6 transition-colors hover:bg-bg md:grid-cols-[15rem_minmax(0,1fr)] md:gap-10 md:px-8 md:py-7 ${
+                i > 0 ? "border-t border-line" : ""
+              }`}
+            >
+              <h3 className="text-sm font-semibold text-ink md:pt-0.5">
+                {row.title}
+              </h3>
+              <div>
+                <p className="max-w-2xl text-sm leading-relaxed text-muted">
+                  {row.body}
+                </p>
+                <span className="mt-2 inline-block text-sm font-medium text-ink underline decoration-line underline-offset-4 group-hover:decoration-accent-deep">
+                  {row.meta}
+                </span>
+              </div>
+            </Link>
+          ))}
         </div>
       </section>
 
-      {/* ---------------------------------------------------------------- */}
-      {/* Skills                                                           */}
-      {/* ---------------------------------------------------------------- */}
+      {/* Skills */}
       <section className="shell pb-16 md:pb-24">
-        <Reveal>
-          <p className="eyebrow">Capabilities</p>
-          <h2 className="mt-3 display-xl text-ink">Design skills &amp; expertise</h2>
-        </Reveal>
+        <h2 className="display-xl text-ink">Design skills &amp; expertise</h2>
 
-        <div className="mt-10 grid gap-4 md:mt-12 md:grid-cols-2">
+        <div className="mt-10 overflow-hidden rounded-[2rem] border border-line bg-surface md:mt-12">
           {skillGroups.map((group, i) => (
-            <Reveal key={group.title} delay={i * 60} className="h-full">
-              <div className="flex h-full flex-col rounded-[1.75rem] border border-line bg-surface p-7 md:p-8">
-                <div className="flex items-center gap-3">
-                  <span className="h-2 w-2 rounded-full bg-accent-deep" />
-                  <h3 className="text-lg font-semibold tracking-tight text-ink">
-                    {group.title}
-                  </h3>
-                </div>
-                <p className="mt-3 text-sm leading-relaxed text-muted">
+            <div
+              key={group.title}
+              className={`flex flex-col gap-4 px-5 py-6 md:flex-row md:gap-8 md:px-8 md:py-7 ${
+                i > 0 ? "border-t border-line" : ""
+              }`}
+            >
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
+                {skillIcons[i]}
+              </span>
+              <div>
+                <h3 className="text-base font-semibold text-ink">
+                  {group.title}
+                </h3>
+                <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-muted">
                   {skillBlurbs[i]}
                 </p>
-                <div className="mt-auto flex flex-wrap gap-2 pt-6">
-                  {group.items.map((item) => (
-                    <Tag key={item}>{item}</Tag>
-                  ))}
-                </div>
+                <p className="mt-2 text-sm text-body/80">
+                  {group.items.join(", ")}
+                </p>
               </div>
-            </Reveal>
+            </div>
           ))}
         </div>
 
-        <Reveal className="mt-8 flex flex-wrap items-center gap-2">
-          <span className="eyebrow mr-2">Tools</span>
-          {tools.map((tool) => (
-            <Tag key={tool}>{tool}</Tag>
-          ))}
-        </Reveal>
+        <div className="mt-8 flex flex-col gap-2 text-sm sm:flex-row sm:items-baseline sm:gap-6">
+          <span className="font-semibold text-ink">Tools</span>
+          <p className="text-muted">{tools.join(", ")}</p>
+        </div>
       </section>
     </>
   );

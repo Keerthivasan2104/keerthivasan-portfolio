@@ -31,7 +31,7 @@ npm run typecheck  # TypeScript only
 | Big dark footer / Let’s Connect | `components/site/Footer.tsx` |
 | Images | `public/` |
 | Portrait | `public/portrait.jpg` |
-| Animated 3D backdrop (canvas, no dependencies) | `components/visual/AnimatedBackdrop.tsx` |
+| Case study meta row | `components/case-study/MetaGrid.tsx` |
 | Résumé download | `public/resume.pdf` |
 
 ## Theme

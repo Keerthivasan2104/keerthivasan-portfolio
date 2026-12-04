@@ -124,6 +124,15 @@
     letter-spacing: -0.055em;
   }
 
+  /* Hero that shares the fold with the intro column */
+  .display-hero-split {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.5rem, 6.2vw, 5.9rem);
+    line-height: 0.94;
+    letter-spacing: -0.055em;
+  }
+
   .display-xl {
     font-family: var(--font-display);
     font-weight: 700;
@@ -260,6 +269,11 @@
 
   .prose-case p {
     color: var(--color-body);
+    max-width: 68ch;
+  }
+
+  .prose-case li {
+    max-width: 68ch;
   }
 
   .prose-case strong {
