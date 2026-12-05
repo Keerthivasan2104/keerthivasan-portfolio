@@ -77,7 +77,7 @@ const comingSoonStudies: CaseStudyMeta[] = [
     summary: "A new enterprise case study is on the way. Check back soon for the full walkthrough.",
     outcome: "",
     tags: ["UI/UX", "In progress"],
-    status: "published",
+    status: "draft",
   },
   {
     title: "New case study 04",
@@ -94,7 +94,7 @@ const comingSoonStudies: CaseStudyMeta[] = [
     summary: "Another project write-up is in the works, with the details still being put together.",
     outcome: "",
     tags: ["Product", "In progress"],
-    status: "published",
+    status: "draft",
   },
 ];
 
