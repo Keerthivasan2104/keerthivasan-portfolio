@@ -6,9 +6,11 @@ import { getProjectTheme } from "@/lib/project-theme";
 export function ProjectPanel({
   study,
   index,
+  comingSoon = false,
 }: {
   study: CaseStudyMeta;
   index: number;
+  comingSoon?: boolean;
 }) {
   const theme = getProjectTheme(study.slug);
   const visual =
@@ -17,13 +19,14 @@ export function ProjectPanel({
       : theme.detail) ?? { src: "", width: 1600, height: 889 };
   const isWide = visual.width / visual.height > 1.4;
 
-  return (
-    <Link
-      href={`/work/${study.slug}`}
-      aria-label={`Read the ${study.title} case study`}
-      className="hover-lift group relative flex h-full flex-col overflow-hidden rounded-[2rem] p-6 shadow-[0_20px_50px_-35px_rgba(0,0,0,0.35)] hover:shadow-[0_40px_90px_-40px_rgba(0,0,0,0.5)] md:rounded-[2.5rem] md:p-10 lg:p-12"
-      style={{ backgroundColor: theme.panel, color: theme.ink }}
-    >
+  const panelClassName = `group relative flex h-full flex-col overflow-hidden rounded-[2rem] p-5 shadow-[0_20px_50px_-35px_rgba(0,0,0,0.35)] md:rounded-[2.5rem] md:p-7 lg:p-8 ${
+    comingSoon
+      ? "cursor-default"
+      : "hover-lift hover:shadow-[0_40px_90px_-40px_rgba(0,0,0,0.5)]"
+  }`;
+
+  const content = (
+    <>
       <div className="grain pointer-events-none absolute inset-0 opacity-[0.06]" />
 
       <div className="relative flex-1">
@@ -44,20 +47,48 @@ export function ProjectPanel({
             className="hidden rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-medium backdrop-blur-sm md:inline-flex"
             style={{ color: theme.ink }}
           >
-            Case study ↗
+            {comingSoon ? "Coming soon" : "Case study ↗"}
           </span>
         </div>
 
-        <div className="relative mt-10 md:mt-14">
-          <div className="mx-auto w-fit max-w-full overflow-hidden rounded-2xl border border-white/15 bg-white/[0.97] p-2.5 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.65)] md:rounded-3xl md:p-4">
-            {visual.src ? (
+        <div className="relative mt-5 md:mt-6">
+          <div
+            className={`relative mx-auto max-w-full overflow-hidden rounded-2xl border border-white/15 bg-white/[0.97] p-2 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.65)] md:max-w-[32rem] md:rounded-3xl md:p-3 ${
+              comingSoon ? "w-full" : "w-fit"
+            }`}
+          >
+            {comingSoon ? (
+              <div className="relative flex aspect-[20/11] w-full min-w-[14rem] flex-col items-center justify-center overflow-hidden rounded-xl bg-[#eef0f2] px-6 text-center">
+                <div
+                  aria-hidden
+                  className="absolute inset-0 opacity-60"
+                  style={{
+                    backgroundImage:
+                      "linear-gradient(#d9dce0 1px, transparent 1px), linear-gradient(90deg, #d9dce0 1px, transparent 1px)",
+                    backgroundSize: "28px 28px",
+                  }}
+                />
+                <span className="relative rounded-full border border-black/10 bg-white/85 px-4 py-1.5 text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-[#5f5f68]">
+                  Coming soon
+                </span>
+                <p className="relative mt-3 max-w-[15rem] text-sm leading-relaxed text-[#5f5f68]">
+                  A new case study is being written.
+                </p>
+
+                <div className="coming-soon-overlay absolute inset-0 z-10 flex items-center justify-center bg-[#0b0b0c]/90 px-6 text-center backdrop-blur-[2px] transition-opacity duration-300">
+                  <p className="max-w-[15rem] text-sm font-medium leading-relaxed text-white">
+                    Project details under development process
+                  </p>
+                </div>
+              </div>
+            ) : visual.src ? (
               <Image
                 src={visual.src}
                 alt={`${study.title} project thumbnail`}
                 width={visual.width}
                 height={visual.height}
                 sizes="(max-width: 768px) 100vw, 1200px"
-                className={`h-auto w-full rounded-xl ${
+                className={`h-auto rounded-xl ${
                   isWide ? "" : "max-w-2xl"
                 } transition-transform duration-[1.2s] ease-out group-hover:scale-[1.015]`}
               />
@@ -65,7 +96,7 @@ export function ProjectPanel({
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-6 border-t border-white/15 pt-7 md:flex-row md:items-end md:justify-between">
+        <div className="mt-6 flex flex-col gap-6 border-t border-white/15 pt-4 md:flex-row md:items-end md:justify-between">
           <div className="max-w-xl min-w-0">
             <p
               className="text-sm leading-relaxed md:text-[0.9375rem]"
@@ -73,9 +104,11 @@ export function ProjectPanel({
             >
               {study.summary}
             </p>
-            <p className="mt-3 text-sm font-medium" style={{ color: theme.ink }}>
-              {study.outcome}
-            </p>
+            {study.outcome ? (
+              <p className="mt-3 text-sm font-medium" style={{ color: theme.ink }}>
+                {study.outcome}
+              </p>
+            ) : null}
 
             <div className="mt-5 flex flex-wrap gap-2">
               {study.tags.map((tag) => (
@@ -93,21 +126,31 @@ export function ProjectPanel({
             </div>
           </div>
 
-          <span className="inline-flex w-fit shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#0b0b0c] transition-transform duration-300 group-hover:-translate-y-0.5">
-            View case study
+          {comingSoon ? (
             <span
-              aria-hidden
-              className="transition-transform duration-300 group-hover:translate-x-1"
+              className="inline-flex w-fit shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-white/25 bg-white/10 px-5 py-3 text-sm font-semibold"
+              style={{ color: theme.ink }}
             >
-              ↗
+              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-current" />
+              Coming soon
             </span>
-          </span>
+          ) : (
+            <span className="inline-flex w-fit shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#0b0b0c] transition-transform duration-300 group-hover:-translate-y-0.5">
+              View case study
+              <span
+                aria-hidden
+                className="transition-transform duration-300 group-hover:translate-x-1"
+              >
+                ↗
+              </span>
+            </span>
+          )}
         </div>
       </div>
 
       <div
         aria-hidden
-        className="marquee relative mt-10 -mx-6 overflow-hidden border-t border-white/15 pt-5 md:-mx-10 lg:-mx-12"
+        className="marquee relative mt-5 -mx-5 overflow-hidden border-t border-white/15 pt-3 md:-mx-7 lg:-mx-8"
       >
         <div className="marquee-track">
           {[...theme.strip, ...theme.strip].map((word, i) => (
@@ -122,6 +165,30 @@ export function ProjectPanel({
           ))}
         </div>
       </div>
+    </>
+  );
+
+  if (comingSoon) {
+    return (
+      <article
+        tabIndex={0}
+        aria-label={`${study.title}. Coming soon. Project details under development process.`}
+        className={panelClassName}
+        style={{ backgroundColor: theme.panel, color: theme.ink }}
+      >
+        {content}
+      </article>
+    );
+  }
+
+  return (
+    <Link
+      href={`/work/${study.slug}`}
+      aria-label={`Read the ${study.title} case study`}
+      className={panelClassName}
+      style={{ backgroundColor: theme.panel, color: theme.ink }}
+    >
+      {content}
     </Link>
   );
 }

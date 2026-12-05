@@ -43,7 +43,7 @@ export function ProjectCard({ study }: { study: CaseStudyMeta }) {
 
         <span
           aria-hidden
-          className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-sm text-muted transition-colors duration-300 group-hover:border-accent-deep group-hover:bg-accent-deep group-hover:text-white"
+          className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-sm text-muted transition-colors duration-300 group-hover:border-accent-deep group-hover:bg-accent-deep group-hover:text-on-accent"
         >
           ↗
         </span>

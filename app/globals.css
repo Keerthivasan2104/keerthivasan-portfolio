@@ -228,13 +228,63 @@
   .project-track {
     display: flex;
     width: max-content;
-    animation: project-drift 70s linear infinite;
+    animation: project-drift 130s linear infinite;
     will-change: transform;
+  }
+
+  .project-card-wrap {
+    scroll-snap-align: start;
   }
 
   .project-viewport:hover .project-track,
   .project-viewport:focus-within .project-track {
     animation-play-state: paused;
+  }
+
+  /* "Coming soon" cards reveal their note on hover or keyboard focus.
+     Touch devices see it by default because they cannot hover. */
+  .coming-soon-overlay {
+    opacity: 1;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .coming-soon-overlay {
+      opacity: 0;
+    }
+
+    .group:hover .coming-soon-overlay,
+    .group:focus-visible .coming-soon-overlay,
+    .group:focus-within .coming-soon-overlay {
+      opacity: 1;
+    }
+  }
+
+  /* On touch devices the project row becomes a normal swipeable carousel. */
+  @media (hover: none), (pointer: coarse) {
+    .project-track {
+      animation: none;
+      transform: none;
+    }
+
+    .project-viewport {
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 1.25rem;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+
+    .project-viewport::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* The `.flex` utility on the duplicate track would otherwise win. */
+    .project-track .project-copy--dup {
+      display: none !important;
+    }
   }
 
   /* Availability dot */
@@ -280,12 +330,30 @@
     .project-track,
     .availability-dot {
       animation: none;
+      transform: none;
     }
 
     .project-viewport {
       overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 1.25rem;
+      scrollbar-width: none;
       -webkit-mask-image: none;
       mask-image: none;
+    }
+
+    .project-viewport::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* The `.flex` utility on the duplicate track would otherwise win. */
+    .project-track .project-copy--dup {
+      display: none !important;
+    }
+
+    .coming-soon-overlay {
+      opacity: 1;
     }
 
     .hover-lift:hover {

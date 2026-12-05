@@ -60,6 +60,15 @@ const fallback: ProjectTheme = {
   strip: ["Case study", "UX", "UI", "Design system"],
 };
 
+const comingSoon: ProjectTheme = {
+  panel: "#242428",
+  ink: "#ffffff",
+  soft: "rgba(255, 255, 255, 0.85)",
+  detail: null,
+  strip: ["Coming soon", "In progress", "Under development", "New case study"],
+};
+
 export function getProjectTheme(slug: string): ProjectTheme {
+  if (slug.startsWith("coming-soon")) return comingSoon;
   return themes[slug] ?? fallback;
 }

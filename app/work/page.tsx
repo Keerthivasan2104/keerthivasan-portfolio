@@ -36,7 +36,7 @@ export default function WorkPage() {
 
           <div className="flex flex-wrap items-center gap-3 md:justify-end">
             <Button href="/contact">Start a conversation</Button>
-            <ResumeLink className="px-2" />
+            <ResumeLink variant="link" className="px-2" />
           </div>
         </div>
       </section>

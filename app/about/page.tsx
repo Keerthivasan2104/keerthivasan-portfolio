@@ -5,7 +5,6 @@ import { education, experience, site, skillGroups, tools } from "@/lib/site";
 import { AvailabilityBadge } from "@/components/ui/AvailabilityBadge";
 import { Button } from "@/components/ui/Button";
 import { ResumeLink } from "@/components/ui/ResumeLink";
-import { Reveal } from "@/components/ui/Reveal";
 
 export const metadata: Metadata = {
   title: "About",
@@ -210,7 +209,7 @@ export default function AboutPage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href={`mailto:${site.email}`}
-                className="hover-lift inline-flex items-center rounded-full bg-accent-deep px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#f04f14]"
+                className="hover-lift inline-flex items-center rounded-full bg-accent-deep px-6 py-3.5 text-sm font-semibold text-on-accent hover:bg-[#f04f14]"
               >
                 Email me
               </a>
