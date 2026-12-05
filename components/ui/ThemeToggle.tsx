@@ -38,7 +38,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       onClick={toggle}
       aria-label={label}
       title={label}
-      className={`inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-ink/30 hover:bg-surface ${className}`}
+      className={`inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-ink/30 hover:bg-surface ${className}`}
     >
       <svg
         aria-hidden="true"

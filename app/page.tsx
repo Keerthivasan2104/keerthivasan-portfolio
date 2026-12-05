@@ -1,30 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getAllCaseStudies } from "@/lib/content";
-import { site, skillGroups, tools } from "@/lib/site";
+import { skillGroups, tools } from "@/lib/site";
 import { AvailabilityBadge } from "@/components/ui/AvailabilityBadge";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
+import { ResumeLink } from "@/components/ui/ResumeLink";
 import { ProjectPanel } from "@/components/work/ProjectPanel";
-
-function DownloadIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="h-4 w-4"
-    >
-      <path d="M12 3v11" />
-      <path d="m7.5 10 4.5 4.5L16.5 10" />
-      <path d="M4.5 19.5h15" />
-    </svg>
-  );
-}
 
 const aboutRows = [
   {
@@ -91,7 +73,7 @@ export default function HomePage() {
             <h1 className="hero-name display-hero-split text-ink">
               <span className="flex items-center gap-4 md:gap-6">
                 <span>Keerthivasan</span>
-                <span className="relative block h-[clamp(2.75rem,7vw,6.25rem)] w-[clamp(2.75rem,7vw,6.25rem)] shrink-0 overflow-hidden rounded-[0.6rem] bg-accent-soft shadow-[0_18px_44px_-20px_rgba(0,0,0,0.55)] ring-1 ring-black/10 md:rounded-[0.8rem] dark:ring-white/15">
+                <span className="relative block h-[clamp(2.75rem,7vw,6.25rem)] w-[clamp(2.75rem,7vw,6.25rem)] shrink-0 overflow-hidden rounded-[0.6rem] border-[3px] border-white bg-accent-soft shadow-[0_18px_44px_-20px_rgba(0,0,0,0.55)] ring-1 ring-black/15 md:rounded-[0.8rem] dark:border-white/25 dark:ring-white/20">
                   <Image
                     src="/portrait.jpg"
                     alt="Portrait of Keerthivasan Annadurai"
@@ -117,14 +99,11 @@ export default function HomePage() {
                 role-based workflows across healthcare IoT, HRTech, and retail.
               </p>
 
-              <div className="mt-7 flex flex-wrap gap-3">
-                <Button href={site.resume} download>
-                  Download résumé
-                  <DownloadIcon />
-                </Button>
+              <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
                 <Button href="/work" variant="secondary">
                   See all projects
                 </Button>
+                <ResumeLink />
               </div>
             </div>
           </div>
@@ -144,19 +123,30 @@ export default function HomePage() {
 
           <Link
             href="/work"
-            className="hidden shrink-0 rounded-full bg-surface px-5 py-3 text-sm font-medium text-ink shadow-[0_14px_30px_-20px_rgba(0,0,0,0.35)] transition-colors hover:text-accent-deep md:inline-flex"
+            className="hover-lift hidden shrink-0 rounded-full bg-surface px-5 py-3 text-sm font-medium text-ink shadow-[0_14px_30px_-20px_rgba(0,0,0,0.35)] hover:text-accent-deep md:inline-flex"
           >
             All projects
           </Link>
         </div>
 
-        <div className="shell-wide space-y-4 md:space-y-6">
-          {studies.map((study, i) => (
-            <Reveal key={study.meta.slug} delay={i * 80}>
-              <ProjectPanel study={study.meta} index={i} />
-            </Reveal>
-          ))}
-        </div>
+        <Reveal>
+          <div className="project-viewport shell">
+            <div className="project-track">
+              {[0, 1].map((copy) => (
+                <div key={copy} className="flex">
+                  {studies.map((study, i) => (
+                    <div
+                      key={study.meta.slug}
+                      className="w-[86vw] shrink-0 pr-4 sm:w-[70vw] md:pr-6 lg:w-[44rem]"
+                    >
+                      <ProjectPanel study={study.meta} index={i} />
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        </Reveal>
       </section>
 
       {/* About */}
@@ -185,7 +175,7 @@ export default function HomePage() {
                 <p className="max-w-2xl text-sm leading-relaxed text-muted">
                   {row.body}
                 </p>
-                <span className="mt-2 inline-block text-sm font-medium text-ink underline decoration-line underline-offset-4 group-hover:decoration-accent-deep">
+                <span className="mt-2 inline-block text-sm font-medium text-ink underline decoration-line underline-offset-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:decoration-accent-deep">
                   {row.meta}
                 </span>
               </div>

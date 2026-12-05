@@ -26,7 +26,7 @@ export function CopyEmail({ email }: { email: string }) {
       <button
         type="button"
         onClick={copy}
-        className="rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs text-muted transition-colors hover:border-ink/25 hover:text-ink"
+        className="hover-lift rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs text-muted transition-all hover:border-ink/25 hover:text-ink"
         aria-live="polite"
       >
         {copied ? "Copied ✓" : "Copy"}

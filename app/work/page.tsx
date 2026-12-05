@@ -3,6 +3,7 @@ import { getAllCaseStudies } from "@/lib/content";
 import { site } from "@/lib/site";
 import { AvailabilityBadge } from "@/components/ui/AvailabilityBadge";
 import { Button } from "@/components/ui/Button";
+import { ResumeLink } from "@/components/ui/ResumeLink";
 import { Reveal } from "@/components/ui/Reveal";
 import { ProjectCard } from "@/components/work/ProjectCard";
 
@@ -33,11 +34,9 @@ export default function WorkPage() {
             many roles, too many states, too little room for error.
           </p>
 
-          <div className="flex flex-wrap gap-3 md:justify-end">
+          <div className="flex flex-wrap items-center gap-3 md:justify-end">
             <Button href="/contact">Start a conversation</Button>
-            <Button href={site.resume} variant="secondary" download>
-              Download résumé
-            </Button>
+            <ResumeLink className="px-2" />
           </div>
         </div>
       </section>
@@ -68,7 +67,7 @@ export default function WorkPage() {
             href={`mailto:${site.email}?subject=${encodeURIComponent(
               "Can I see more of your work?",
             )}`}
-            className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-surface px-5 py-3 text-sm font-medium text-ink shadow-[0_14px_30px_-20px_rgba(0,0,0,0.35)] transition-colors hover:text-accent-deep"
+            className="hover-lift inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-surface px-5 py-3 text-sm font-medium text-ink shadow-[0_14px_30px_-20px_rgba(0,0,0,0.35)] hover:text-accent-deep"
           >
             Ask for more work
           </a>

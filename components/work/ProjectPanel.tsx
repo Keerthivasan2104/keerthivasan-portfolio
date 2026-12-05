@@ -21,12 +21,12 @@ export function ProjectPanel({
     <Link
       href={`/work/${study.slug}`}
       aria-label={`Read the ${study.title} case study`}
-      className="group relative block overflow-hidden rounded-[2rem] p-6 transition-shadow duration-500 md:rounded-[2.5rem] md:p-10 lg:p-12"
+      className="hover-lift group relative flex h-full flex-col overflow-hidden rounded-[2rem] p-6 shadow-[0_20px_50px_-35px_rgba(0,0,0,0.35)] hover:shadow-[0_40px_90px_-40px_rgba(0,0,0,0.5)] md:rounded-[2.5rem] md:p-10 lg:p-12"
       style={{ backgroundColor: theme.panel, color: theme.ink }}
     >
       <div className="grain pointer-events-none absolute inset-0 opacity-[0.06]" />
 
-      <div className="relative">
+      <div className="relative flex-1">
         <div className="flex flex-wrap items-start justify-between gap-5">
           <div>
             <p
@@ -66,7 +66,7 @@ export function ProjectPanel({
         </div>
 
         <div className="mt-12 flex flex-col gap-6 border-t border-white/15 pt-7 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-xl">
+          <div className="max-w-xl min-w-0">
             <p
               className="text-sm leading-relaxed md:text-[0.9375rem]"
               style={{ color: theme.soft }}
@@ -93,7 +93,7 @@ export function ProjectPanel({
             </div>
           </div>
 
-          <span className="inline-flex w-fit items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#0b0b0c] transition-transform duration-300 group-hover:-translate-y-0.5">
+          <span className="inline-flex w-fit shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#0b0b0c] transition-transform duration-300 group-hover:-translate-y-0.5">
             View case study
             <span
               aria-hidden

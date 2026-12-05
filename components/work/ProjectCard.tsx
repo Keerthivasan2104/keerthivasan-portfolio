@@ -10,7 +10,7 @@ export function ProjectCard({ study }: { study: CaseStudyMeta }) {
     <Link
       href={`/work/${study.slug}`}
       aria-label={`Read the ${study.title} case study`}
-      className="group block"
+      className="hover-lift group block"
     >
       <div
         className="relative aspect-[16/9] overflow-hidden rounded-[1.75rem] shadow-[0_30px_70px_-40px_rgba(0,0,0,0.5)]"

@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { nav, site } from "@/lib/site";
+import { NavEmail } from "@/components/site/NavEmail";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 function MailIcon({ className = "" }: { className?: string }) {
@@ -51,23 +52,23 @@ export function Nav() {
   return (
     <>
       <header
-        className={`sticky top-0 z-50 px-3 pt-3 transition-all duration-300 md:px-5 md:pt-4 ${
+        className={`sticky top-0 z-50 pt-3 transition-all duration-300 md:pt-4 ${
           scrolled ? "pb-2" : "pb-0"
         }`}
       >
-        <div className="mx-auto flex max-w-[86rem] items-center justify-between gap-3">
+        <div className="shell flex items-center justify-between gap-3">
           {/* Left capsule: avatar + links */}
-          <div className="flex items-center gap-0.5 rounded-full border border-line/80 bg-surface/80 p-1.5 shadow-[0_12px_40px_-18px_rgba(0,0,0,0.35)] backdrop-blur-xl">
+          <div className="flex items-center gap-1 rounded-full border border-line/80 bg-surface/80 p-1.5 shadow-[0_12px_40px_-18px_rgba(0,0,0,0.35)] backdrop-blur-xl">
             <Link
               href="/"
               aria-label={`${site.name} — home`}
-              className="group relative h-9 w-9 shrink-0 overflow-hidden rounded-full ring-1 ring-black/10 dark:ring-white/15"
+              className="group relative h-10 w-10 shrink-0 overflow-hidden rounded-full ring-1 ring-black/10 transition-transform duration-300 hover:scale-105 dark:ring-white/15"
             >
               <Image
                 src="/portrait.jpg"
                 alt=""
                 fill
-                sizes="36px"
+                sizes="40px"
                 className="object-cover transition-transform duration-500 group-hover:scale-110"
               />
             </Link>
@@ -83,7 +84,7 @@ export function Nav() {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`rounded-full px-3.5 py-2 text-[0.8125rem] font-medium transition-colors ${
+                    className={`rounded-full px-4 py-2.5 text-sm font-medium transition-all duration-300 hover:-translate-y-0.5 ${
                       active
                         ? "bg-ink text-bg"
                         : "text-muted hover:bg-bg hover:text-ink"
@@ -98,19 +99,13 @@ export function Nav() {
 
           {/* Right: email, theme, menu */}
           <div className="flex items-center gap-2">
-            <a
-              href={`mailto:${site.email}`}
-              className="hidden items-center gap-2 rounded-full border border-line/80 bg-surface/80 py-2.5 pl-3.5 pr-4 text-[0.8125rem] font-medium text-ink shadow-[0_12px_40px_-18px_rgba(0,0,0,0.35)] backdrop-blur-xl transition-colors hover:border-ink/20 md:inline-flex"
-            >
-              <MailIcon className="h-4 w-4 text-accent" />
-              {site.email}
-            </a>
+            <NavEmail email={site.email} />
 
             <ThemeToggle className="border-line/80 bg-surface/80 shadow-[0_12px_40px_-18px_rgba(0,0,0,0.35)] backdrop-blur-xl" />
 
             <button
               type="button"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-line/80 bg-surface/80 text-ink shadow-[0_12px_40px_-18px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:hidden"
+              className="hover-lift flex h-10 w-10 items-center justify-center rounded-full border border-line/80 bg-surface/80 text-ink shadow-[0_12px_40px_-18px_rgba(0,0,0,0.35)] backdrop-blur-xl hover:border-ink/30 sm:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
@@ -149,7 +144,7 @@ export function Nav() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="border-b border-line py-5 display-md text-ink"
+                className="border-b border-line py-5 display-md text-ink transition-all duration-300 hover:translate-x-1 hover:text-accent-deep"
               >
                 {item.label}
               </Link>
@@ -159,7 +154,7 @@ export function Nav() {
           <div className="mt-auto space-y-3 pt-10">
             <a
               href={`mailto:${site.email}`}
-              className="flex items-center justify-center gap-2 rounded-full bg-accent-deep px-5 py-3.5 text-sm font-semibold text-on-accent"
+              className="hover-lift flex items-center justify-center gap-2 rounded-full bg-accent-deep px-5 py-3.5 text-sm font-semibold text-on-accent"
             >
               <MailIcon className="h-4 w-4" />
               {site.email}
@@ -168,7 +163,7 @@ export function Nav() {
               href={site.resume}
               download
               onClick={() => setOpen(false)}
-              className="flex items-center justify-center rounded-full border border-line bg-surface px-5 py-3.5 text-sm font-medium text-ink"
+              className="inline-flex items-center justify-center gap-1.5 text-sm font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:text-accent-deep"
             >
               Download résumé ↓
             </a>

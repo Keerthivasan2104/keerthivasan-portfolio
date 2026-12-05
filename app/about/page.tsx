@@ -4,6 +4,7 @@ import Link from "next/link";
 import { education, experience, site, skillGroups, tools } from "@/lib/site";
 import { AvailabilityBadge } from "@/components/ui/AvailabilityBadge";
 import { Button } from "@/components/ui/Button";
+import { ResumeLink } from "@/components/ui/ResumeLink";
 import { Reveal } from "@/components/ui/Reveal";
 
 export const metadata: Metadata = {
@@ -72,10 +73,8 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button href={site.resume} download>
-                Download résumé
-              </Button>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <ResumeLink />
               <Button href="/contact" variant="secondary">
                 Get in touch
               </Button>
@@ -211,13 +210,13 @@ export default function AboutPage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href={`mailto:${site.email}`}
-                className="inline-flex items-center rounded-full bg-accent-deep px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#f04f14]"
+                className="hover-lift inline-flex items-center rounded-full bg-accent-deep px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#f04f14]"
               >
                 Email me
               </a>
               <Link
                 href="/contact"
-                className="inline-flex items-center rounded-full bg-white/10 px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-white/15"
+                className="hover-lift inline-flex items-center rounded-full bg-white/10 px-6 py-3.5 text-sm font-medium text-white hover:bg-white/15"
               >
                 Contact page
               </Link>

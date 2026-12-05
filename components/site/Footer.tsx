@@ -52,8 +52,9 @@ const socials = [
 
 export function Footer() {
   return (
-    <footer className="px-3 pb-3 pt-16 md:px-5 md:pb-5 md:pt-24">
-      <div className="relative mx-auto max-w-[86rem] overflow-hidden rounded-[2rem] bg-[#0a0a0b] px-6 py-10 text-white md:rounded-[2.5rem] md:px-12 md:py-14">
+    <footer className="pt-16 md:pt-24">
+      <div className="shell pb-3 md:pb-5">
+        <div className="relative overflow-hidden rounded-[2rem] bg-[#0a0a0b] px-6 py-10 text-white md:rounded-[2.5rem] md:px-12 md:py-14">
         <div className="grain pointer-events-none absolute inset-0 opacity-[0.05]" />
 
         <div className="relative">
@@ -85,7 +86,7 @@ export function Footer() {
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="transition-colors hover:text-white"
+                      className="inline-block transition-all duration-300 hover:-translate-y-0.5 hover:text-white"
                     >
                       {item.label}
                     </Link>
@@ -95,7 +96,7 @@ export function Footer() {
                   <a
                     href={site.resume}
                     download
-                    className="transition-colors hover:text-white"
+                    className="inline-block transition-all duration-300 hover:-translate-y-0.5 hover:text-white"
                   >
                     Résumé
                   </a>
@@ -131,6 +132,7 @@ export function Footer() {
             <p className="hidden sm:block">{site.email}</p>
             <p>Designed and built by hand.</p>
           </div>
+        </div>
         </div>
       </div>
     </footer>

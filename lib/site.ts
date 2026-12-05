@@ -14,7 +14,7 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/keerthivasan-annadurai",
   // TODO: update once you pick your final Vercel project name
   url: "https://keerthivasan-portfolio-ten.vercel.app",
-  availability: "Open to opportunities",
+  availability: "Available for New Opportunities",
   resume: "/resume.pdf",
 } as const;
 
