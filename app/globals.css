@@ -241,24 +241,6 @@
     animation-play-state: paused;
   }
 
-  /* "Coming soon" cards reveal their note on hover or keyboard focus.
-     Touch devices see it by default because they cannot hover. */
-  .coming-soon-overlay {
-    opacity: 1;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .coming-soon-overlay {
-      opacity: 0;
-    }
-
-    .group:hover .coming-soon-overlay,
-    .group:focus-visible .coming-soon-overlay,
-    .group:focus-within .coming-soon-overlay {
-      opacity: 1;
-    }
-  }
-
   /* On touch devices the project row becomes a normal swipeable carousel. */
   @media (hover: none), (pointer: coarse) {
     .project-track {
@@ -350,10 +332,6 @@
     /* The `.flex` utility on the duplicate track would otherwise win. */
     .project-track .project-copy--dup {
       display: none !important;
-    }
-
-    .coming-soon-overlay {
-      opacity: 1;
     }
 
     .hover-lift:hover {

@@ -7,8 +7,6 @@ export type ProjectTheme = {
   soft: string;
   /** Device mockup shown large inside the panel. */
   detail: { src: string; width: number; height: number } | null;
-  /** Capability words that scroll across the bottom of the panel. */
-  strip: string[];
 };
 
 const themes: Record<string, ProjectTheme> = {
@@ -22,14 +20,6 @@ const themes: Record<string, ProjectTheme> = {
       width: 926,
       height: 872,
     },
-    strip: [
-      "Real-time monitoring",
-      "500+ sensors",
-      "Alert triage",
-      "Role-based access",
-      "Design system",
-      "Mobile app",
-    ],
   },
   pos: {
     // Sampled from the POS cover's green background.
@@ -41,14 +31,6 @@ const themes: Record<string, ProjectTheme> = {
       width: 1600,
       height: 821,
     },
-    strip: [
-      "Mobile billing",
-      "Split payments",
-      "Faster checkout",
-      "Inventory",
-      "Design system",
-      "Retail",
-    ],
   },
 };
 
@@ -57,18 +39,8 @@ const fallback: ProjectTheme = {
   ink: "#ffffff",
   soft: "rgba(255, 255, 255, 0.66)",
   detail: null,
-  strip: ["Case study", "UX", "UI", "Design system"],
-};
-
-const comingSoon: ProjectTheme = {
-  panel: "#242428",
-  ink: "#ffffff",
-  soft: "rgba(255, 255, 255, 0.85)",
-  detail: null,
-  strip: ["Coming soon", "In progress", "Under development", "New case study"],
 };
 
 export function getProjectTheme(slug: string): ProjectTheme {
-  if (slug.startsWith("coming-soon")) return comingSoon;
   return themes[slug] ?? fallback;
 }

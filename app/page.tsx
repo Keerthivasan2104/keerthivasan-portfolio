@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getAllCaseStudies, type CaseStudyMeta } from "@/lib/content";
+import { getAllCaseStudies } from "@/lib/content";
 import { skillGroups, tools } from "@/lib/site";
 import { AvailabilityBadge } from "@/components/ui/AvailabilityBadge";
 import { Button } from "@/components/ui/Button";
@@ -61,50 +61,8 @@ const skillIcons = [
   </svg>,
 ];
 
-const comingSoonStudies: CaseStudyMeta[] = [
-  {
-    title: "New case study 03",
-    slug: "coming-soon-03",
-    order: 3,
-    client: "",
-    role: "",
-    year: "",
-    timeline: "",
-    team: "",
-    platform: "",
-    domain: "Enterprise product",
-    cover: "",
-    summary: "A new enterprise case study is on the way. Check back soon for the full walkthrough.",
-    outcome: "",
-    tags: ["UI/UX", "In progress"],
-    status: "draft",
-  },
-  {
-    title: "New case study 04",
-    slug: "coming-soon-04",
-    order: 4,
-    client: "",
-    role: "",
-    year: "",
-    timeline: "",
-    team: "",
-    platform: "",
-    domain: "Mobile workflow",
-    cover: "",
-    summary: "Another project write-up is in the works, with the details still being put together.",
-    outcome: "",
-    tags: ["Product", "In progress"],
-    status: "draft",
-  },
-];
-
 export default function HomePage() {
-  const studies = getAllCaseStudies();
-  const homeStudies = [
-    ...studies.map((study) => study.meta),
-    ...comingSoonStudies,
-  ];
-  const realProjectCount = studies.length;
+  const studies = getAllCaseStudies().map((study) => study.meta);
 
   return (
     <>
@@ -179,9 +137,8 @@ export default function HomePage() {
                   key={copy}
                   className={`flex ${copy === 1 ? "project-copy--dup" : ""}`}
                   aria-hidden={copy === 1 ? true : undefined}
-                  inert={copy === 1 ? true : undefined}
                 >
-                  {homeStudies.map((study, i) => (
+                  {studies.map((study, i) => (
                     <div
                       key={study.slug}
                       className="project-card-wrap w-[86vw] shrink-0 pr-4 sm:w-[70vw] md:pr-6 lg:w-[44rem]"
@@ -189,7 +146,7 @@ export default function HomePage() {
                       <ProjectPanel
                         study={study}
                         index={i}
-                        comingSoon={i >= realProjectCount}
+                        tabIndex={copy === 1 ? -1 : undefined}
                       />
                     </div>
                   ))}
