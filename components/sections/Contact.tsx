@@ -21,7 +21,7 @@ const details = [
 export function ContactSection() {
   return (
     <section id="contact" className="shell py-16 md:py-24">
-      <div className="mx-auto max-w-3xl">
+      <div className="w-full">
         <div className="glass rounded-[2rem] p-6 md:rounded-[2.5rem] md:p-10">
           <AvailabilityBadge />
           <h2 className="mt-6 display-xl text-ink">Let&rsquo;s talk.</h2>
