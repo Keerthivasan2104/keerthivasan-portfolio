@@ -21,7 +21,7 @@ const details = [
 export function ContactSection() {
   return (
     <section id="contact" className="shell py-16 md:py-24">
-      <div className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
+      <div className="mx-auto max-w-3xl">
         <div className="glass rounded-[2rem] p-6 md:rounded-[2.5rem] md:p-10">
           <AvailabilityBadge />
           <h2 className="mt-6 display-xl text-ink">Let&rsquo;s talk.</h2>
@@ -63,53 +63,6 @@ export function ContactSection() {
               </div>
             ))}
           </dl>
-        </div>
-
-        <div className="relative self-start overflow-hidden rounded-[2rem] bg-[#0a0a0b] p-7 text-white shadow-[0_40px_90px_-55px_rgba(0,0,0,0.9)] ring-1 ring-white/10 md:rounded-[2.5rem] md:p-10">
-          <div
-            aria-hidden
-            className="grain pointer-events-none absolute inset-0 opacity-[0.05]"
-          />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-accent-deep/25 blur-3xl"
-          />
-
-          <div className="relative">
-            <h3 className="display-md text-white">Open to the right problem.</h3>
-
-            <ul className="mt-7 space-y-5">
-              {[
-                {
-                  title: "Full-time roles",
-                  body: "UI/UX or product design in SaaS, HRTech, or enterprise software.",
-                },
-                {
-                  title: "Freelance projects",
-                  body: "Design systems, dashboards, or untangling an existing product.",
-                },
-                {
-                  title: "Not available for",
-                  body: "Unpaid trials, spec work, or anything that needs a logo by Friday.",
-                },
-              ].map((item) => (
-                <li
-                  key={item.title}
-                  className="border-t border-white/10 pt-5 first:border-t-0 first:pt-0"
-                >
-                  <p className="text-sm font-semibold text-white">{item.title}</p>
-                  <p className="mt-1 text-sm leading-relaxed text-white/55">
-                    {item.body}
-                  </p>
-                </li>
-              ))}
-            </ul>
-
-            <p className="mt-7 border-t border-white/10 pt-5 text-sm leading-relaxed text-white/50">
-              Based in {site.location}, IST (UTC+5:30), happy to work remotely
-              across time zones.
-            </p>
-          </div>
         </div>
       </div>
     </section>
