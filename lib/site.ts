@@ -5,7 +5,7 @@ export const site = {
   disciplines: "UI/UX Designer · HRTech, SaaS & B2B",
   tagline: "I design complex enterprise products that people can actually use.",
   description:
-    "UI/UX designer with 2+ years simplifying role-based enterprise workflows across HRTech, healthcare IoT, and retail. Case studies in IoT monitoring and point-of-sale systems.",
+    "UI/UX designer with 3+ years simplifying role-based enterprise workflows across HRTech, healthcare IoT, and retail. Case studies in IoT monitoring and point-of-sale systems.",
   email: "keerthivasanuix@gmail.com",
   phone: "+91 8778748084",
   phoneHref: "+918778748084",

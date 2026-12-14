@@ -93,7 +93,7 @@ export function AboutSection() {
               trade-off explicit.
             </p>
             <p>
-              Over the last two years I&rsquo;ve designed sensor monitoring for
+              Over the last three years I&rsquo;ve designed sensor monitoring for
               500+ hospital devices, an employee management platform covering
               attendance through payroll, and a point-of-sale system running
               across multiple retail branches. Different industries, same job:

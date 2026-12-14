@@ -30,7 +30,7 @@ export function HomeSection() {
             <AvailabilityBadge />
 
             <p className="mt-5 max-w-lg text-[1.0625rem] leading-relaxed text-muted md:text-lg">
-              UI/UX designer with 2+ years of experience in enterprise products
+              UI/UX designer with 3+ years of experience in enterprise products
               — designing user-centred systems that simplify complex, role-based
               workflows across healthcare IoT, HRTech, and retail.
             </p>
