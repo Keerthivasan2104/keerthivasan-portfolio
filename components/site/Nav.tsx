@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { nav, site } from "@/lib/site";
+import { nav, site, type SectionId } from "@/lib/site";
 import { NavEmail } from "@/components/site/NavEmail";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
@@ -29,7 +29,9 @@ function MailIcon({ className = "" }: { className?: string }) {
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState<SectionId>("home");
   const pathname = usePathname();
+  const isHome = pathname === "/";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -49,6 +51,115 @@ export function Nav() {
     setOpen(false);
   }, [pathname]);
 
+  /* Scroll spy — keep the active pill in sync with the section in view. */
+  useEffect(() => {
+    if (!isHome) {
+      setActive(pathname.startsWith("/work") ? "work" : "home");
+      return;
+    }
+
+    const update = () => {
+      const probe = window.scrollY + 180;
+      let current: SectionId = "home";
+
+      for (const item of nav) {
+        const el = document.getElementById(item.id);
+        if (el && el.offsetTop <= probe) current = item.id;
+      }
+
+      if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 16
+      ) {
+        current = "contact";
+      }
+
+      setActive(current);
+    };
+
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [isHome, pathname]);
+
+  /* Deep links like /#about should land on the section, not the top. */
+  useEffect(() => {
+    if (!isHome) return;
+
+    const hash = window.location.hash.slice(1);
+    if (!nav.some((item) => item.id === hash)) return;
+
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => {
+        document.getElementById(hash)?.scrollIntoView({ block: "start" });
+      });
+    });
+
+    return () => cancelAnimationFrame(frame);
+  }, [isHome]);
+
+  /* Back/forward and plain anchor links should move between sections. */
+  useEffect(() => {
+    if (!isHome) return;
+
+    const onHashChange = () => {
+      const id = (window.location.hash.slice(1) || "home") as SectionId;
+      if (!nav.some((item) => item.id === id)) return;
+
+      const el = document.getElementById(id);
+      if (!el) return;
+
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+
+      el.scrollIntoView({
+        behavior: reduceMotion ? "auto" : "smooth",
+        block: "start",
+      });
+      setActive(id);
+    };
+
+    window.addEventListener("popstate", onHashChange);
+    window.addEventListener("hashchange", onHashChange);
+
+    return () => {
+      window.removeEventListener("popstate", onHashChange);
+      window.removeEventListener("hashchange", onHashChange);
+    };
+  }, [isHome]);
+
+  function goToSection(event: MouseEvent<HTMLAnchorElement>, id: SectionId) {
+    setOpen(false);
+    if (!isHome) return;
+
+    event.preventDefault();
+
+    const el = document.getElementById(id);
+    if (!el) return;
+
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    el.scrollIntoView({
+      behavior: reduceMotion ? "auto" : "smooth",
+      block: "start",
+    });
+    window.history.pushState(null, "", `#${id}`);
+    setActive(id);
+  }
+
+  function isActive(id: SectionId) {
+    if (isHome) return active === id;
+    return id === "work" && pathname.startsWith("/work");
+  }
+
   return (
     <>
       <header
@@ -57,12 +168,13 @@ export function Nav() {
         }`}
       >
         <div className="shell flex items-center justify-between gap-3">
-          {/* Left capsule: avatar + links */}
-          <div className="flex items-center gap-1 rounded-full border border-line/80 bg-surface/80 p-1.5 shadow-[0_12px_40px_-18px_rgba(0,0,0,0.35)] backdrop-blur-xl">
+          {/* Left capsule: profile + section links */}
+          <div className="glass-strong flex items-center gap-1 rounded-full p-1.5">
             <Link
-              href="/"
-              aria-label={`${site.name} — home`}
-              className="group relative h-10 w-10 shrink-0 overflow-hidden rounded-full ring-1 ring-black/10 transition-transform duration-300 hover:scale-105 dark:ring-white/15"
+              href="/#home"
+              onClick={(event) => goToSection(event, "home")}
+              aria-label="Profile — back to home"
+              className="group relative h-10 w-10 shrink-0 overflow-hidden rounded-full ring-1 ring-black/10 transition-all duration-300 hover:scale-105 hover:ring-accent-deep/40 dark:ring-white/15"
             >
               <Image
                 src="/portrait.jpg"
@@ -75,19 +187,18 @@ export function Nav() {
 
             <nav className="hidden items-center sm:flex" aria-label="Primary">
               {nav.map((item) => {
-                const active =
-                  item.href === "/work"
-                    ? pathname.startsWith("/work")
-                    : pathname === item.href;
+                const current = isActive(item.id);
 
                 return (
                   <Link
-                    key={item.href}
+                    key={item.id}
                     href={item.href}
-                    className={`rounded-full px-4 py-2.5 text-sm font-medium transition-all duration-300 hover:-translate-y-0.5 ${
-                      active
-                        ? "bg-ink text-bg"
-                        : "text-muted hover:bg-bg hover:text-ink"
+                    onClick={(event) => goToSection(event, item.id)}
+                    aria-current={current ? "page" : undefined}
+                    className={`nav-link relative rounded-full px-4 py-2.5 text-sm font-medium transition-all duration-300 ${
+                      current
+                        ? "bg-ink text-bg shadow-[0_10px_24px_-16px_rgba(0,0,0,0.8)]"
+                        : "text-muted hover:-translate-y-0.5 hover:bg-surface/70 hover:text-ink"
                     }`}
                   >
                     {item.label}
@@ -101,11 +212,11 @@ export function Nav() {
           <div className="flex items-center gap-2">
             <NavEmail email={site.email} />
 
-            <ThemeToggle className="border-line/80 bg-surface/80 shadow-[0_12px_40px_-18px_rgba(0,0,0,0.35)] backdrop-blur-xl" />
+            <ThemeToggle className="glass-strong hover-lift" />
 
             <button
               type="button"
-              className="hover-lift flex h-10 w-10 items-center justify-center rounded-full border border-line/80 bg-surface/80 text-ink shadow-[0_12px_40px_-18px_rgba(0,0,0,0.35)] backdrop-blur-xl hover:border-ink/30 sm:hidden"
+              className="glass-strong hover-lift flex h-10 w-10 items-center justify-center rounded-full text-ink hover:border-ink/30 sm:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
@@ -131,24 +242,28 @@ export function Nav() {
       {open && (
         <div
           id="mobile-menu"
-          className="fixed inset-0 z-40 flex flex-col bg-bg/97 px-5 pb-10 pt-28 backdrop-blur-xl sm:hidden"
+          className="fixed inset-0 z-40 flex flex-col bg-bg/85 px-5 pb-10 pt-28 backdrop-blur-2xl sm:hidden"
         >
           <nav className="flex flex-col" aria-label="Mobile">
-            {[
-              { label: "Home", href: "/" },
-              { label: "All Projects", href: "/work" },
-              { label: "About", href: "/about" },
-              { label: "Contact", href: "/contact" },
-            ].map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="border-b border-line py-5 display-md text-ink transition-all duration-300 hover:translate-x-1 hover:text-accent-deep"
-              >
-                {item.label}
-              </Link>
-            ))}
+            {nav.map((item) => {
+              const current = isActive(item.id);
+
+              return (
+                <Link
+                  key={item.id}
+                  href={item.href}
+                  onClick={(event) => goToSection(event, item.id)}
+                  aria-current={current ? "page" : undefined}
+                  className={`border-b border-line/70 py-5 display-md transition-all duration-300 ${
+                    current
+                      ? "text-accent"
+                      : "text-ink hover:translate-x-1 hover:text-accent-deep"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </nav>
 
           <div className="mt-auto space-y-3 pt-10">

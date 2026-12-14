@@ -73,7 +73,7 @@ export function NavEmail({ email }: { email: string }) {
         type="button"
         onClick={copy}
         aria-label={`Copy ${email} to clipboard`}
-        className="hover-lift flex items-center gap-2 rounded-full border border-line/80 bg-surface/80 py-2.5 pl-3.5 pr-4 text-[0.875rem] font-medium text-ink shadow-[0_12px_40px_-18px_rgba(0,0,0,0.35)] backdrop-blur-xl hover:border-accent-deep/40 hover:bg-surface hover:text-accent-deep"
+        className="glass-strong hover-lift flex items-center gap-2 rounded-full py-2.5 pl-3.5 pr-4 text-[0.875rem] font-medium text-ink hover:border-accent-deep/40 hover:text-accent-deep"
       >
         <MailIcon className="h-4 w-4 text-accent transition-transform duration-300 group-hover:-rotate-6" />
         {email}

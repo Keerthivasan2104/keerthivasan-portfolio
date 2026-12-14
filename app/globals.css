@@ -28,11 +28,17 @@
 @layer base {
   :root {
     --accent-rgb: 255, 90, 31;
+    --glass-bg: rgba(255, 255, 255, 0.58);
+    --glass-bg-strong: rgba(255, 255, 255, 0.8);
+    --glass-border: rgba(12, 10, 9, 0.1);
+    --glass-highlight: rgba(255, 255, 255, 0.72);
+    --glass-shadow: 0 30px 80px -50px rgba(24, 18, 12, 0.45);
   }
 
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    background-color: var(--color-bg);
     scroll-behavior: smooth;
     scroll-padding-top: 7rem;
   }
@@ -54,10 +60,15 @@
     --color-warning: #e0b25c;
     --color-danger: #e58a83;
     --accent-rgb: 255, 122, 69;
+    --glass-bg: rgba(20, 20, 23, 0.56);
+    --glass-bg-strong: rgba(20, 20, 23, 0.84);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-highlight: rgba(255, 255, 255, 0.07);
+    --glass-shadow: 0 40px 100px -60px rgba(0, 0, 0, 0.9);
   }
 
   body {
-    background-color: var(--color-bg);
+    background-color: transparent;
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-feature-settings: "ss01", "cv01";
@@ -102,6 +113,126 @@
     .shell-wide {
       padding-inline: 2.5rem;
     }
+  }
+
+  /* Fixed ambient washes behind the glass surfaces. */
+  .ambient-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        55rem 40rem at 8% -6%,
+        rgba(255, 90, 31, 0.16),
+        transparent 65%
+      ),
+      radial-gradient(
+        48rem 36rem at 100% 12%,
+        rgba(40, 133, 167, 0.15),
+        transparent 62%
+      ),
+      radial-gradient(
+        52rem 38rem at 50% 108%,
+        rgba(44, 123, 89, 0.14),
+        transparent 65%
+      ),
+      var(--color-bg);
+  }
+
+  html.dark .ambient-bg {
+    background:
+      radial-gradient(
+        55rem 40rem at 8% -6%,
+        rgba(255, 90, 31, 0.18),
+        transparent 65%
+      ),
+      radial-gradient(
+        48rem 36rem at 100% 12%,
+        rgba(40, 133, 167, 0.14),
+        transparent 62%
+      ),
+      radial-gradient(
+        52rem 38rem at 50% 108%,
+        rgba(44, 123, 89, 0.12),
+        transparent 65%
+      ),
+      var(--color-bg);
+  }
+
+  /* Glass surfaces */
+  .glass,
+  .glass-strong,
+  .glass-pill {
+    border: 1px solid var(--glass-border);
+    box-shadow:
+      inset 0 1px 0 var(--glass-highlight),
+      var(--glass-shadow);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+  }
+
+  .glass {
+    background-color: var(--glass-bg);
+  }
+
+  .glass-strong {
+    background-color: var(--glass-bg-strong);
+    -webkit-backdrop-filter: blur(24px) saturate(150%);
+    backdrop-filter: blur(24px) saturate(150%);
+  }
+
+  .glass-pill {
+    background-color: var(--glass-bg);
+    box-shadow: inset 0 1px 0 var(--glass-highlight);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    backdrop-filter: blur(12px) saturate(140%);
+  }
+
+  @supports not (
+    (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+  ) {
+    .glass,
+    .glass-strong,
+    .glass-pill {
+      background-color: var(--color-surface);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .glass,
+    .glass-strong,
+    .glass-pill {
+      background-color: var(--color-surface);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+
+  /* Nav links — hover underline grows out from the left. */
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 1rem;
+    right: 1rem;
+    bottom: 0.45rem;
+    height: 1px;
+    background-color: currentColor;
+    opacity: 0;
+    transform: scaleX(0.4);
+    transform-origin: left;
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s ease;
+  }
+
+  .nav-link:hover::after {
+    opacity: 0.45;
+    transform: scaleX(1);
+  }
+
+  .nav-link[aria-current="page"]::after {
+    opacity: 0;
   }
 
   /* Type scale — bold geometric sans, tuned tight like a product site */
@@ -196,79 +327,6 @@
     animation: hero-fade-in 1s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
-  .marquee-track {
-    display: flex;
-    width: max-content;
-    animation: marquee 30s linear infinite;
-  }
-
-  .marquee:hover .marquee-track {
-    animation-play-state: paused;
-  }
-
-  /* Project row — cards side by side, drifting slowly to the right */
-  .project-viewport {
-    overflow: hidden;
-    -webkit-mask-image: linear-gradient(
-      to right,
-      transparent,
-      #000 2.5rem,
-      #000 calc(100% - 2.5rem),
-      transparent
-    );
-    mask-image: linear-gradient(
-      to right,
-      transparent,
-      #000 2.5rem,
-      #000 calc(100% - 2.5rem),
-      transparent
-    );
-  }
-
-  .project-track {
-    display: flex;
-    width: max-content;
-    animation: project-drift 130s linear infinite;
-    will-change: transform;
-  }
-
-  .project-card-wrap {
-    scroll-snap-align: start;
-  }
-
-  .project-viewport:hover .project-track,
-  .project-viewport:focus-within .project-track {
-    animation-play-state: paused;
-  }
-
-  /* On touch devices the project row becomes a normal swipeable carousel. */
-  @media (hover: none), (pointer: coarse) {
-    .project-track {
-      animation: none;
-      transform: none;
-    }
-
-    .project-viewport {
-      overflow-x: auto;
-      overflow-y: hidden;
-      scroll-snap-type: x mandatory;
-      scroll-padding-inline: 1.25rem;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      -webkit-mask-image: none;
-      mask-image: none;
-    }
-
-    .project-viewport::-webkit-scrollbar {
-      display: none;
-    }
-
-    /* The `.flex` utility on the duplicate track would otherwise win. */
-    .project-track .project-copy--dup {
-      display: none !important;
-    }
-  }
-
   /* Availability dot */
   .availability-dot {
     animation: dot-blink 1.8s ease-in-out infinite;
@@ -304,34 +362,13 @@
     }
 
     .hero-name,
-    .hero-fade,
-    .marquee-track {
+    .hero-fade {
       animation: none;
     }
 
-    .project-track,
     .availability-dot {
       animation: none;
       transform: none;
-    }
-
-    .project-viewport {
-      overflow-x: auto;
-      overflow-y: hidden;
-      scroll-snap-type: x mandatory;
-      scroll-padding-inline: 1.25rem;
-      scrollbar-width: none;
-      -webkit-mask-image: none;
-      mask-image: none;
-    }
-
-    .project-viewport::-webkit-scrollbar {
-      display: none;
-    }
-
-    /* The `.flex` utility on the duplicate track would otherwise win. */
-    .project-track .project-copy--dup {
-      display: none !important;
     }
 
     .hover-lift:hover {
@@ -487,24 +524,6 @@
     opacity: 1;
     filter: blur(0);
     transform: none;
-  }
-}
-
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@keyframes project-drift {
-  from {
-    transform: translateX(-50%);
-  }
-  to {
-    transform: translateX(0);
   }
 }
 

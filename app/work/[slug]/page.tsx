@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllCaseStudies, getCaseStudy, getNextCaseStudy } from "@/lib/content";
 import { getProjectTheme } from "@/lib/project-theme";
@@ -8,6 +7,7 @@ import { site } from "@/lib/site";
 import { MetaGrid } from "@/components/case-study/MetaGrid";
 import { Mdx } from "@/components/case-study/Mdx";
 import { NextProject } from "@/components/case-study/NextProject";
+import { SectionLink } from "@/components/site/SectionLink";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -45,12 +45,12 @@ export default async function CaseStudyPage({ params }: PageProps) {
   return (
     <article>
       <header className="shell pt-8 md:pt-12">
-        <Link
-          href="/work"
+        <SectionLink
+          href="/#work"
           className="inline-flex items-center gap-2 text-sm font-medium text-muted transition-colors hover:text-ink"
         >
           <span aria-hidden>←</span> All projects
-        </Link>
+        </SectionLink>
 
         <p className="mt-9 text-sm text-muted">
           {study.meta.domain.replace(" · ", ", ")}

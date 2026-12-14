@@ -1,6 +1,6 @@
 # Keerthivasan — Portfolio
 
-A two-case-study portfolio for a UI/UX designer working on enterprise products.
+A single-page, glassmorphism portfolio for a UI/UX designer working on enterprise products.
 Next.js 15 (App Router) · Tailwind CSS v4 · MDX case studies.
 
 ## Run it
@@ -24,15 +24,30 @@ npm run typecheck  # TypeScript only
 | Theme toggle | `components/ui/ThemeToggle.tsx` |
 | Reusable UI | `components/ui/` |
 | Case-study blocks (`Figure`, `Callout`, `Outcome`…) | `components/case-study/blocks.tsx` |
-| Project panel colours + marquee words | `lib/project-theme.ts` |
-| All-projects page (`/work`) | `app/work/page.tsx` |
+| Project panel colours + detail images | `lib/project-theme.ts` |
+| Home, Work, About, Contact sections | `components/sections/` |
 | Home project panels | `components/work/ProjectPanel.tsx` |
-| Floating pill nav + mobile menu | `components/site/Nav.tsx` |
+| Floating pill nav + mobile menu + scroll spy | `components/site/Nav.tsx` |
 | Big dark footer / Let’s Connect | `components/site/Footer.tsx` |
 | Images | `public/` |
 | Portrait | `public/portrait.jpg` |
 | Case study meta row | `components/case-study/MetaGrid.tsx` |
 | Résumé download | `public/resume.pdf` |
+
+## Structure
+
+The portfolio is one scrolling page at `/` with four anchor sections:
+
+| Section | Anchor | Contents |
+|---|---|---|
+| Home | `/#home` | Hero, availability, résumé |
+| Work | `/#work` | The two project tiles, linking to full case studies |
+| About | `/#about` | Bio, experience, design skills, systems + AI |
+| Contact | `/#contact` | Copy-email, LinkedIn, phone, location |
+
+Old links still work: `/work`, `/about`, and `/contact` permanently redirect
+to their matching sections. The full case studies stay at `/work/iot` and
+`/work/pos`.
 
 ## Theme
 
@@ -42,8 +57,12 @@ All colours are tokens in `app/globals.css` — `html.dark` overrides them, so
 components almost never need `dark:` classes.
 
 The site uses a vivid orange accent (`--color-accent-deep`) with near-black text
-on filled buttons, and bold Geist for display headings. Each project also has its
-own panel colour in `lib/project-theme.ts` (teal for IoT, green for POS).
+on filled buttons, and bold Geist for display headings. Glass surfaces use
+`.glass`, `.glass-strong`, and `.glass-pill`: translucent backgrounds, hairline
+borders, an inset highlight, and backdrop blur. A fixed `.ambient-bg` layer
+adds orange, teal, and green washes behind the page in both themes. Each project
+also has its own panel colour in `lib/project-theme.ts` (teal for IoT, green for
+POS).
 
 ## Editing a case study
 
@@ -53,7 +72,7 @@ Each file in `content/work/` is Markdown with a small metadata header:
 ---
 title: "MUGIL IoT Monitoring"
 slug: "iot"            # becomes /work/iot
-order: 1               # position on the home page and /work
+order: 1               # position in the Work section
 domain: "Healthcare · IoT"
 cover: "/covers/iot-cover.jpg"
 summary: "One or two sentences shown on cards."
@@ -86,9 +105,9 @@ while you gather screenshots.
 ## Adding another project
 
 Drop a new `.mdx` file into `content/work/` with the frontmatter above and give
-it an `order`. It appears automatically on the home page and on `/work`, and gets
-a coloured hero + next-project card. To give it its own colour and marquee words,
-add an entry for its `slug` in `lib/project-theme.ts`.
+it an `order`. It appears automatically in the Work section and gets a coloured
+hero + next-project card. To give it its own colour and detail image, add an
+entry for its `slug` in `lib/project-theme.ts`.
 
 ## Adding images
 

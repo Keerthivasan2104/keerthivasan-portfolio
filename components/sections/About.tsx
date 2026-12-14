@@ -1,0 +1,259 @@
+import Image from "next/image";
+import { experience, site, skillGroups, tools } from "@/lib/site";
+import { AvailabilityBadge } from "@/components/ui/AvailabilityBadge";
+import { Button } from "@/components/ui/Button";
+import { ResumeLink } from "@/components/ui/ResumeLink";
+
+const skillBlurbs = [
+  "Research, requirements, flows and information architecture — the thinking that happens before the pixels.",
+  "High-fidelity interfaces, responsive layouts, and the component systems that keep them consistent.",
+  "Usability testing, iteration, and developer handoff that survives contact with the build.",
+];
+
+const skillIcons = [
+  <svg
+    key="research"
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.6"
+    strokeLinecap="round"
+    className="h-5 w-5"
+  >
+    <circle cx="11" cy="11" r="6.5" />
+    <path d="m16 16 4 4" />
+  </svg>,
+  <svg
+    key="ui"
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.6"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="h-5 w-5"
+  >
+    <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
+    <path d="M3.5 9.5h17" />
+    <path d="M8 13h5" />
+  </svg>,
+  <svg
+    key="testing"
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.6"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="h-5 w-5"
+  >
+    <path d="M4.5 12.5 9 17l10.5-10" />
+  </svg>,
+];
+
+const systemSkills = ["Design Systems", "Reusable Components", "Style Guides"];
+
+const aiTools = [
+  "Figma Make",
+  "Uizard",
+  "Google Stitch",
+  "ChatGPT",
+  "Claude",
+  "Gemini",
+];
+
+export function AboutSection() {
+  return (
+    <section id="about" className="shell py-16 md:py-24">
+      <p className="eyebrow">About</p>
+      <h2 className="mt-3 max-w-4xl display-xl text-ink">
+        A designer who likes the messy part.
+      </h2>
+
+      {/* Bio + portrait */}
+      <div className="mt-10 grid gap-6 md:mt-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(18rem,0.7fr)]">
+        <div className="glass rounded-[2rem] p-6 md:rounded-[2.5rem] md:p-10">
+          <AvailabilityBadge />
+
+          <div className="mt-6 max-w-2xl space-y-5 text-[1.0625rem] leading-relaxed text-muted">
+            <p>
+              I&rsquo;m Keerthivasan, a UI/UX designer based in {site.location}.
+              I work on enterprise products — the kind with five user roles, a
+              dozen states, and no room for a confusing screen.
+            </p>
+            <p>
+              I came to design through a business degree rather than an art
+              school. That shapes how I work: I start with the problem, the
+              numbers, and the people who have to live with the software, then
+              open Figma. It also means I&rsquo;m comfortable in rooms where
+              everyone wants something different and someone has to make the
+              trade-off explicit.
+            </p>
+            <p>
+              Over the last two years I&rsquo;ve designed sensor monitoring for
+              500+ hospital devices, an employee management platform covering
+              attendance through payroll, and a point-of-sale system running
+              across multiple retail branches. Different industries, same job:
+              take something complicated and make it feel obvious.
+            </p>
+          </div>
+
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <ResumeLink />
+            <Button href="#contact" variant="secondary">
+              Get in touch
+            </Button>
+          </div>
+        </div>
+
+        <div className="glass relative min-h-[20rem] overflow-hidden rounded-[2rem] p-2 md:rounded-[2.5rem]">
+          <div className="relative h-full min-h-[19rem] overflow-hidden rounded-[1.6rem] bg-accent-soft">
+            <Image
+              src="/portrait.jpg"
+              alt="Keerthivasan Annadurai, UI/UX designer"
+              fill
+              sizes="(min-width: 1024px) 26rem, 100vw"
+              className="object-cover object-[50%_18%]"
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Experience */}
+      <div className="glass mt-6 rounded-[2rem] p-6 md:rounded-[2.5rem] md:p-10">
+        <p className="eyebrow">Experience</p>
+        <h3 className="mt-2 display-md text-ink">Where I&rsquo;ve worked.</h3>
+
+        <div className="mt-8 border-t border-line/70">
+          {experience.map((job, i) => (
+            <div
+              key={job.company}
+              className={`grid gap-4 py-7 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-10 ${
+                i > 0 ? "border-t border-line/70" : ""
+              }`}
+            >
+              <div>
+                <p className="text-sm font-semibold text-ink">{job.period}</p>
+                <p className="mt-1 text-sm text-muted">{job.location}</p>
+              </div>
+              <div>
+                <h4 className="text-lg font-semibold text-ink">{job.role}</h4>
+                <p className="text-sm font-medium text-accent">{job.company}</p>
+                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
+                  {job.summary}
+                </p>
+                <ul className="mt-4 grid gap-1.5 sm:grid-cols-2">
+                  {job.highlights.map((item) => (
+                    <li
+                      key={item}
+                      className="flex gap-2 text-sm leading-relaxed text-muted"
+                    >
+                      <span aria-hidden className="text-accent">
+                        —
+                      </span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Design skills */}
+      <div className="glass mt-6 rounded-[2rem] p-6 md:rounded-[2.5rem] md:p-10">
+        <p className="eyebrow">Design</p>
+        <h3 className="mt-2 display-md text-ink">What I bring to a team.</h3>
+
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          {skillGroups.slice(0, 3).map((group, i) => (
+            <div
+              key={group.title}
+              className="rounded-2xl border border-line/70 bg-surface/45 p-5"
+            >
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent-soft text-accent">
+                {skillIcons[i]}
+              </span>
+              <h4 className="mt-4 text-base font-semibold text-ink">
+                {group.title}
+              </h4>
+              <p className="mt-2 text-sm leading-relaxed text-muted">
+                {skillBlurbs[i]}
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-body/80">
+                {group.items.join(", ")}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-8 flex flex-col gap-3 border-t border-line/70 pt-6 sm:flex-row sm:items-baseline sm:gap-6">
+          <span className="eyebrow shrink-0">Tools</span>
+          <p className="text-sm leading-relaxed text-muted">
+            {tools.join(" · ")}
+          </p>
+        </div>
+      </div>
+
+      {/* Systems + AI */}
+      <div className="mt-6 grid gap-6 lg:grid-cols-2">
+        <div className="glass rounded-[2rem] p-6 md:rounded-[2.5rem] md:p-10">
+          <p className="eyebrow">Design systems</p>
+          <h3 className="mt-2 display-md text-ink">
+            Built to stay consistent.
+          </h3>
+          <p className="mt-4 text-sm leading-relaxed text-muted">
+            The structure behind the screens: reusable components, shared
+            styles, and style guides that keep responsive web and mobile
+            products coherent as they grow.
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-muted">
+            In Figma, I build the component library once and reuse it across
+            flows, so new screens inherit the same spacing, states, and
+            interaction patterns instead of reinventing them.
+          </p>
+
+          <div className="mt-6 flex flex-wrap gap-2">
+            {systemSkills.map((skill) => (
+              <span
+                key={skill}
+                className="glass-pill rounded-full px-3 py-1.5 text-xs font-medium text-body"
+              >
+                {skill}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div className="glass rounded-[2rem] p-6 md:rounded-[2.5rem] md:p-10">
+          <p className="eyebrow">AI</p>
+          <h3 className="mt-2 display-md text-ink">AI in the workflow.</h3>
+          <p className="mt-4 text-sm leading-relaxed text-muted">
+            AI tools sit alongside the design process, not in place of it. I use
+            them to explore directions faster and pressure-test flows, copy, and
+            edge cases before the work goes into Figma.
+          </p>
+
+          <div className="mt-6 flex flex-wrap gap-2">
+            {aiTools.map((tool) => (
+              <span
+                key={tool}
+                className="glass-pill rounded-full px-3 py-1.5 text-xs font-medium text-body"
+              >
+                {tool}
+              </span>
+            ))}
+          </div>
+
+          <p className="mt-6 border-t border-line/70 pt-5 text-sm leading-relaxed text-muted">
+            The tools speed up the work. The product thinking stays mine.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}

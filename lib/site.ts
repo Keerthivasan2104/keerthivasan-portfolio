@@ -19,15 +19,19 @@ export const site = {
 } as const;
 
 export const nav = [
-  { label: "About", href: "/about" },
-  { label: "All Projects", href: "/work" },
+  { id: "home", label: "Home", href: "/#home" },
+  { id: "work", label: "Work", href: "/#work" },
+  { id: "about", label: "About", href: "/#about" },
+  { id: "contact", label: "Contact", href: "/#contact" },
 ] as const;
 
+export type SectionId = (typeof nav)[number]["id"];
+
 export const footerNav = [
-  { label: "Home", href: "/" },
-  { label: "Projects", href: "/work" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
+  { label: "Home", href: "/#home" },
+  { label: "Work", href: "/#work" },
+  { label: "About", href: "/#about" },
+  { label: "Contact", href: "/#contact" },
 ] as const;
 
 export const processSteps = [

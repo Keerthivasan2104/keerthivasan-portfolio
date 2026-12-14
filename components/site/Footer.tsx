@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { footerNav, site } from "@/lib/site";
+import { SectionLink } from "@/components/site/SectionLink";
 
 function LinkedInIcon() {
   return (
@@ -54,8 +54,12 @@ export function Footer() {
   return (
     <footer className="pt-16 md:pt-24">
       <div className="shell pb-3 md:pb-5">
-        <div className="relative overflow-hidden rounded-[2rem] bg-[#0a0a0b] px-6 py-10 text-white md:rounded-[2.5rem] md:px-12 md:py-14">
+        <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[#0a0a0b]/95 px-6 py-10 text-white shadow-[0_50px_120px_-70px_rgba(0,0,0,0.95)] backdrop-blur-2xl md:rounded-[2.5rem] md:px-12 md:py-14">
         <div className="grain pointer-events-none absolute inset-0 opacity-[0.05]" />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -right-24 -top-28 h-72 w-72 rounded-full bg-accent-deep/20 blur-3xl"
+        />
 
         <div className="relative">
           <div className="flex flex-wrap items-center justify-between gap-8">
@@ -84,12 +88,12 @@ export function Footer() {
               <ul className="flex flex-wrap gap-x-7 gap-y-2 text-sm text-white/55">
                 {footerNav.map((item) => (
                   <li key={item.href}>
-                    <Link
+                    <SectionLink
                       href={item.href}
                       className="inline-block transition-all duration-300 hover:-translate-y-0.5 hover:text-white"
                     >
                       {item.label}
-                    </Link>
+                    </SectionLink>
                   </li>
                 ))}
                 <li>

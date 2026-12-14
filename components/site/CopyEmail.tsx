@@ -19,7 +19,7 @@ export function CopyEmail({ email }: { email: string }) {
     <div className="flex flex-wrap items-center gap-3">
       <a
         href={`mailto:${email}`}
-        className="display-md break-all text-ink underline-offset-8 hover:text-accent hover:underline"
+        className="display-md break-all text-[clamp(1rem,4.2vw,2rem)] leading-tight text-ink underline-offset-8 hover:text-accent hover:underline"
       >
         {email}
       </a>

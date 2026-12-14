@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { SectionLink } from "@/components/site/SectionLink";
 
 type Variant = "primary" | "secondary" | "ghost";
 
@@ -35,7 +36,20 @@ export function Button({
 }: Props) {
   const cls = `${base} ${variants[variant]} ${className}`;
 
-  if (external || download || href.startsWith("mailto:") || href.startsWith("tel:")) {
+  if (href.startsWith("#") || href.startsWith("/#")) {
+    return (
+      <SectionLink href={href} className={cls} aria-label={ariaLabel}>
+        {children}
+      </SectionLink>
+    );
+  }
+
+  if (
+    external ||
+    download ||
+    href.startsWith("mailto:") ||
+    href.startsWith("tel:")
+  ) {
     return (
       <a
         href={href}
