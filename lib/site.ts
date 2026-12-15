@@ -165,49 +165,105 @@ export const education = {
   period: "2017 — 2020",
 } as const;
 
-/* Résumé page content — mirrors the PDF, kept in one place. */
-export const resumeSummary =
-  "UI/UX designer with 3+ years of experience turning complex, role-based enterprise products into clear interfaces across HRTech, healthcare IoT, and retail. I work from research and requirements through high-fidelity UI, design systems, and developer handoff — with a bias for making complicated things feel obvious.";
-
-export const resumeSkills = [
-  {
-    label: "Design",
-    items: [
-      "UI/UX Design",
-      "Design Systems",
-      "Responsive Web Design",
-      "Mobile App Design",
-      "Interactive Prototyping",
-      "Visual Design",
-    ],
-  },
-  {
-    label: "Research and strategy",
-    items: [
-      "User Research",
-      "User Flows",
-      "Information Architecture",
-      "Usability Testing",
-      "Requirements Analysis",
-      "Personas",
-    ],
-  },
-  {
-    label: "Front-end",
-    items: ["HTML", "CSS"],
-  },
-  {
-    label: "Tools",
-    items: [
-      "Figma",
-      "FigJam",
-      "Adobe XD",
-      "Illustrator",
-      "Photoshop",
-      "Framer",
-      "Google Stitch",
-      "Claude",
-      "ChatGPT",
-    ],
-  },
-] as const;
+/* Résumé page content — mirrors public/resume.pdf word for word. */
+export const resume = {
+  headline: "UI/UX Designer | Product Designer | B2B & B2C Digital Products",
+  summary:
+    "UI/UX Designer with 3+ years of experience designing user-centered B2B and B2C web and mobile products across healthcare, IoT, HR technology, retail, and e-commerce. Experienced in complex business applications and SaaS-oriented workflows, including role-based dashboards, operational monitoring, employee self-service, and billing, as well as consumer shopping experiences. Skilled in end-to-end product design, user research, information architecture, wireframing, high-fidelity UI, interactive prototyping, usability testing, and developer handoff. Translate user needs and business requirements into intuitive, responsive digital experiences through cross-functional collaboration.",
+  experience: [
+    {
+      role: "UI/UX Designer",
+      company: "VVASAI Software Solutions",
+      period: "Mar 2024 – May 2026",
+      projects: [
+        {
+          name: "IoT Sensor Monitoring Platform",
+          context: "Healthcare / IoT",
+          bullets: [
+            "Designed a mobile monitoring experience for 500+ hospital sensors, consolidating real-time sensor status and critical alerts into accessible workflows.",
+            "Mapped monitoring and alert-handling user flows to improve visibility into sensor conditions and support timely issue response.",
+          ],
+        },
+        {
+          name: "Employee Management System (EMS)",
+          context: "HRTech / B2B",
+          bullets: [
+            "Designed web and mobile workflows for attendance, leave, shifts, payroll, performance, and employee management across HR admin and employee roles.",
+            "Structured information architecture, role-based navigation, and task flows to simplify multi-step HR operations and employee self-service.",
+          ],
+        },
+        {
+          name: "Point of Sale (POS) System",
+          context: "Retail / B2B",
+          bullets: [
+            "Redesigned billing and inventory workflows for responsive web and mobile applications supporting multi-branch retail operations.",
+            "Incorporated technician and stakeholder feedback to simplify high-frequency tasks and align interactions with business requirements.",
+          ],
+        },
+        {
+          name: "VVASAI Software Solutions Website",
+          context: "Corporate Website",
+          bullets: [
+            "Designed the company website with responsive layouts, clear navigation, and organized content to present VVASAI Software Solutions and its services.",
+          ],
+        },
+      ],
+    },
+    {
+      role: "UI/UX Design Intern",
+      company: "Design Monkeys",
+      period: "Jan 2023 – Jan 2024",
+      projects: [
+        {
+          name: null,
+          context: null,
+          bullets: [
+            "Supported design of an IT consulting website, improving content organization and navigation with senior designer guidance.",
+            "Designed a B2C fashion e-commerce mobile app concept, including the “Wear Now” shopping experience, user flows, wireframes, UI screens, and prototypes.",
+          ],
+        },
+      ],
+    },
+  ],
+  skills: [
+    {
+      label: "Product & UX",
+      items:
+        "User-Centered Design, User Research, Requirements Analysis, User Flows, Task Flows, Information Architecture, User Personas, Competitive Analysis, Wireframing, Prototyping, Interaction Design",
+    },
+    {
+      label: "UI & Design Systems",
+      items:
+        "UI Design, Visual Design, Responsive Web Design, Mobile App Design, Design Systems, Components, Style Guides",
+    },
+    {
+      label: "Testing & Delivery",
+      items:
+        "Usability Testing, User Feedback, Design Iteration, Stakeholder Collaboration, Developer Handoff, Design Documentation",
+    },
+    {
+      label: "Product Context",
+      items:
+        "B2B Applications, B2C Experiences, SaaS-Oriented Workflows, Role-Based Interfaces, Dashboards, Healthcare, IoT, HRTech, Retail, E-commerce",
+    },
+  ],
+  tools: [
+    "Figma",
+    "FigJam",
+    "Figma Make",
+    "Adobe XD",
+    "Illustrator",
+    "Photoshop",
+    "Framer",
+    "Google Stitch",
+    "Uizard",
+    "ChatGPT",
+    "Claude",
+    "Gemini",
+    "HTML",
+    "CSS",
+    "VS Code",
+    "Git",
+    "GitHub",
+  ],
+} as const;
