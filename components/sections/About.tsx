@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { experience, site, skillGroups, tools } from "@/lib/site";
+import { experience, skillGroups, tools } from "@/lib/site";
 import { ToolTile } from "@/components/site/ToolIcon";
 
 const skillBlurbs = [
@@ -74,24 +74,32 @@ export function AboutSection() {
         <div className="glass flex flex-col rounded-[2rem] p-6 md:rounded-[2.5rem] md:p-10">
           <div className="max-w-2xl space-y-5 text-[1.0625rem] leading-relaxed text-muted">
             <p>
-              I&rsquo;m Keerthivasan, a UI/UX designer based in {site.location}.
-              I work on enterprise products — the kind with five user roles, a
-              dozen states, and no room for a confusing screen.
+              Hi! I&rsquo;m Keerthivasan Annadurai, a UI/UX and Product Designer
+              with 3+ years of experience creating intuitive, user-centred
+              digital experiences. I combine creativity, design thinking, and
+              problem-solving to build meaningful products that balance user
+              needs with business goals.
             </p>
             <p>
-              I came to design through a business degree rather than an art
-              school. That shapes how I work: I start with the problem, the
-              numbers, and the people who have to live with the software, then
-              open Figma. It also means I&rsquo;m comfortable in rooms where
-              everyone wants something different and someone has to make the
-              trade-off explicit.
+              I specialize in designing SaaS platforms, IoT monitoring
+              applications, healthcare solutions, HR management systems, and
+              e-commerce experiences for web and mobile. My focus is on
+              simplifying complex workflows, improving usability, and
+              transforming business requirements into seamless digital
+              experiences.
             </p>
             <p>
-              Over the last three years I&rsquo;ve designed sensor monitoring for
-              500+ hospital devices, an employee management platform covering
-              attendance through payroll, and a point-of-sale system running
-              across multiple retail branches. Different industries, same job:
-              take something complicated and make it feel obvious.
+              My expertise includes user research, information architecture,
+              user flows, wireframing, interactive prototyping, usability
+              testing, and high-fidelity UI design. I turn user needs and
+              business requirements into clear design solutions that make
+              products easier to understand and use.
+            </p>
+            <p>
+              I also focus on responsive design, reusable components, design
+              systems, and consistent UI patterns. By collaborating with product
+              teams and developers throughout the design process, I aim to
+              deliver practical, scalable, and user-friendly digital products.
             </p>
           </div>
 
