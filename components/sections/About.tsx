@@ -268,7 +268,7 @@ export function AboutSection() {
             edge cases before the work goes into Figma.
           </p>
 
-          <ul className="mt-5 grid grid-cols-2 gap-2.5">
+          <ul className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
             {aiTools.map((tool) => (
               <ToolTile key={tool} name={tool} />
             ))}
