@@ -25,7 +25,7 @@ export default function ResumePage() {
     <section className="shell pb-12 pt-6 md:pb-20 md:pt-10">
       <div className="flex items-center justify-between gap-4">
         <Link
-          href="/#home"
+          href="/#about"
           className="group inline-flex items-center gap-2 text-sm font-medium text-muted transition-colors duration-300 hover:text-ink"
         >
           <span
@@ -34,7 +34,7 @@ export default function ResumePage() {
           >
             ←
           </span>
-          Home
+          Back
         </Link>
 
         <a
