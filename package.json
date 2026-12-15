@@ -12,6 +12,7 @@
     "deploy:preview": "vercel --yes"
   },
   "dependencies": {
+    "@icons-pack/react-simple-icons": "^13.16.0",
     "gray-matter": "^4.0.3",
     "next": "^15.5.29",
     "next-mdx-remote": "^6.0.0",

@@ -164,3 +164,50 @@ export const education = {
   school: "AVASC Arts & Science College, Thanjavur",
   period: "2017 — 2020",
 } as const;
+
+/* Résumé page content — mirrors the PDF, kept in one place. */
+export const resumeSummary =
+  "UI/UX designer with 3+ years of experience turning complex, role-based enterprise products into clear interfaces across HRTech, healthcare IoT, and retail. I work from research and requirements through high-fidelity UI, design systems, and developer handoff — with a bias for making complicated things feel obvious.";
+
+export const resumeSkills = [
+  {
+    label: "Design",
+    items: [
+      "UI/UX Design",
+      "Design Systems",
+      "Responsive Web Design",
+      "Mobile App Design",
+      "Interactive Prototyping",
+      "Visual Design",
+    ],
+  },
+  {
+    label: "Research and strategy",
+    items: [
+      "User Research",
+      "User Flows",
+      "Information Architecture",
+      "Usability Testing",
+      "Requirements Analysis",
+      "Personas",
+    ],
+  },
+  {
+    label: "Front-end",
+    items: ["HTML", "CSS"],
+  },
+  {
+    label: "Tools",
+    items: [
+      "Figma",
+      "FigJam",
+      "Adobe XD",
+      "Illustrator",
+      "Photoshop",
+      "Framer",
+      "Google Stitch",
+      "Claude",
+      "ChatGPT",
+    ],
+  },
+] as const;

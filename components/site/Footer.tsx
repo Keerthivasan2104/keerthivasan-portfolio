@@ -54,8 +54,7 @@ export function Footer() {
                   ))}
                   <li>
                     <a
-                      href={site.resume}
-                      download
+                      href="/resume"
                       className="inline-block transition-all duration-300 hover:-translate-y-0.5 hover:text-white"
                     >
                       Résumé

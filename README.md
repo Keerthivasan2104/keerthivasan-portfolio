@@ -29,10 +29,12 @@ npm run typecheck  # TypeScript only
 | Home project panels | `components/work/ProjectPanel.tsx` |
 | Floating pill nav + mobile menu + scroll spy | `components/site/Nav.tsx` |
 | Contact details + dark footer / Let’s Connect | `components/site/Footer.tsx` |
+| Résumé page (`/resume`) | `app/resume/page.tsx` |
+| Tool icons (brand logos + monograms) | `components/site/ToolIcon.tsx` |
 | Images | `public/` |
 | Portrait | `public/portrait.jpg` |
 | Case study meta row | `components/case-study/MetaGrid.tsx` |
-| Résumé download | `public/resume.pdf` |
+| Résumé PDF | `public/resume.pdf` |
 
 ## Structure
 
@@ -42,12 +44,13 @@ The portfolio is one scrolling page at `/` with four anchor sections:
 |---|---|---|
 | Home | `/#home` | Hero, availability, résumé |
 | Work | `/#work` | The two project tiles, linking to full case studies |
-| About | `/#about` | Bio, experience, design skills, systems + AI |
+| About | `/#about` | Bio, experience timeline, design skills, tools, systems + AI |
 | Contact | `/#contact` | Contact details and links inside the closing footer |
 
 Old links still work: `/work`, `/about`, and `/contact` permanently redirect
 to their matching sections. The full case studies stay at `/work/iot` and
-`/work/pos`.
+`/work/pos`. The résumé has its own page at `/resume`, linked from the About
+section and the footer.
 
 ## Theme
 

@@ -1,8 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
 import { experience, site, skillGroups, tools } from "@/lib/site";
-import { AvailabilityBadge } from "@/components/ui/AvailabilityBadge";
-import { Button } from "@/components/ui/Button";
-import { ResumeLink } from "@/components/ui/ResumeLink";
+import { ToolTile } from "@/components/site/ToolIcon";
 
 const skillBlurbs = [
   "Research, requirements, flows and information architecture — the thinking that happens before the pixels.",
@@ -69,16 +68,11 @@ export function AboutSection() {
   return (
     <section id="about" className="shell py-16 md:py-24">
       <p className="eyebrow">About</p>
-      <h2 className="mt-3 max-w-4xl display-xl text-ink">
-        A designer who likes the messy part.
-      </h2>
 
       {/* Bio + portrait */}
-      <div className="mt-10 grid gap-6 md:mt-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(18rem,0.7fr)]">
-        <div className="glass rounded-[2rem] p-6 md:rounded-[2.5rem] md:p-10">
-          <AvailabilityBadge />
-
-          <div className="mt-6 max-w-2xl space-y-5 text-[1.0625rem] leading-relaxed text-muted">
+      <div className="mt-6 grid gap-6 md:mt-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(17rem,0.65fr)]">
+        <div className="glass flex flex-col rounded-[2rem] p-6 md:rounded-[2.5rem] md:p-10">
+          <div className="max-w-2xl space-y-5 text-[1.0625rem] leading-relaxed text-muted">
             <p>
               I&rsquo;m Keerthivasan, a UI/UX designer based in {site.location}.
               I work on enterprise products — the kind with five user roles, a
@@ -101,12 +95,18 @@ export function AboutSection() {
             </p>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <ResumeLink />
-            <Button href="#contact" variant="secondary">
-              Get in touch
-            </Button>
-          </div>
+          <Link
+            href="/resume"
+            className="group mt-8 inline-flex w-fit items-center gap-2 text-sm font-medium text-ink underline decoration-line underline-offset-4 transition-colors duration-300 hover:text-accent hover:decoration-accent"
+          >
+            Explore my résumé
+            <span
+              aria-hidden
+              className="transition-transform duration-300 group-hover:translate-x-0.5"
+            >
+              →
+            </span>
+          </Link>
         </div>
 
         <div className="glass relative min-h-[20rem] overflow-hidden rounded-[2rem] p-2 md:rounded-[2.5rem]">
@@ -124,47 +124,56 @@ export function AboutSection() {
 
       {/* Experience */}
       <div className="glass mt-6 rounded-[2rem] p-6 md:rounded-[2.5rem] md:p-10">
-        <p className="eyebrow">Experience</p>
-        <h3 className="mt-2 display-md text-ink">Where I&rsquo;ve worked.</h3>
-
-        <div className="mt-8 border-t border-line/70">
-          {experience.map((job, i) => (
-            <div
-              key={job.company}
-              className={`grid gap-4 py-7 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-10 ${
-                i > 0 ? "border-t border-line/70" : ""
-              }`}
-            >
-              <div>
-                <p className="text-sm font-semibold text-ink">{job.period}</p>
-                <p className="mt-1 text-sm text-muted">{job.location}</p>
-              </div>
-              <div>
-                <h4 className="text-lg font-semibold text-ink">{job.role}</h4>
-                <p className="text-sm font-medium text-accent">{job.company}</p>
-                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
-                  {job.summary}
-                </p>
-                <ul className="mt-4 grid gap-1.5 sm:grid-cols-2">
-                  {job.highlights.map((item) => (
-                    <li
-                      key={item}
-                      className="flex gap-2 text-sm leading-relaxed text-muted"
-                    >
-                      <span aria-hidden className="text-accent">
-                        —
-                      </span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          ))}
+        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+          <div>
+            <p className="eyebrow">Experience</p>
+            <h3 className="mt-2 display-md text-ink">Where I&rsquo;ve worked.</h3>
+          </div>
+          <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted">
+            3+ years · Enterprise products
+          </p>
         </div>
+
+        <ol className="mt-8 border-l border-line/70 pl-6 md:pl-8">
+          {experience.map((job) => (
+            <li key={job.company} className="relative pb-9 last:pb-0">
+              <span
+                aria-hidden
+                className="absolute -left-6 top-[0.4rem] h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-accent-deep ring-4 ring-bg md:-left-8"
+              />
+
+              <div className="grid gap-4 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-8">
+                <div>
+                  <p className="whitespace-nowrap text-xs font-semibold text-muted">
+                    {job.period}
+                  </p>
+                  <p className="mt-1 text-sm text-muted/80">{job.location}</p>
+                </div>
+
+                <div>
+                  <h4 className="text-lg font-semibold text-ink">{job.role}</h4>
+                  <p className="text-sm font-medium text-accent">{job.company}</p>
+                  <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
+                    {job.summary}
+                  </p>
+                  <ul className="mt-4 flex flex-wrap gap-1.5">
+                    {job.highlights.map((item) => (
+                      <li
+                        key={item}
+                        className="glass-pill rounded-full px-3 py-1.5 text-xs text-body"
+                      >
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
 
-      {/* Design skills */}
+      {/* Design skills + tools */}
       <div className="glass mt-6 rounded-[2rem] p-6 md:rounded-[2.5rem] md:p-10">
         <p className="eyebrow">Design</p>
         <h3 className="mt-2 display-md text-ink">What I bring to a team.</h3>
@@ -173,9 +182,9 @@ export function AboutSection() {
           {skillGroups.slice(0, 3).map((group, i) => (
             <div
               key={group.title}
-              className="rounded-2xl border border-line/70 bg-surface/45 p-5"
+              className="flex flex-col rounded-3xl border border-line/70 bg-surface/45 p-5 transition-colors duration-300 hover:border-accent/30"
             >
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent-soft text-accent">
+              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-accent-soft text-accent">
                 {skillIcons[i]}
               </span>
               <h4 className="mt-4 text-base font-semibold text-ink">
@@ -184,23 +193,36 @@ export function AboutSection() {
               <p className="mt-2 text-sm leading-relaxed text-muted">
                 {skillBlurbs[i]}
               </p>
-              <p className="mt-3 text-sm leading-relaxed text-body/80">
-                {group.items.join(", ")}
-              </p>
+              <ul className="mt-4 flex flex-wrap gap-1.5">
+                {group.items.map((item) => (
+                  <li
+                    key={item}
+                    className="rounded-full border border-line/60 px-2.5 py-1 text-[0.6875rem] leading-none text-body/80"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>
 
-        <div className="mt-8 flex flex-col gap-3 border-t border-line/70 pt-6 sm:flex-row sm:items-baseline sm:gap-6">
-          <span className="eyebrow shrink-0">Tools</span>
-          <p className="text-sm leading-relaxed text-muted">
-            {tools.join(" · ")}
-          </p>
+        <div className="mt-9 border-t border-line/70 pt-8">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+            <p className="eyebrow">Tools</p>
+            <p className="text-xs text-muted">Daily drivers, not a checklist.</p>
+          </div>
+
+          <ul className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
+            {tools.map((tool) => (
+              <ToolTile key={tool} name={tool} />
+            ))}
+          </ul>
         </div>
       </div>
 
       {/* Systems + AI */}
-      <div className="mt-6 grid gap-6 lg:grid-cols-2">
+      <div className="mt-6 grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
         <div className="glass rounded-[2rem] p-6 md:rounded-[2.5rem] md:p-10">
           <p className="eyebrow">Design systems</p>
           <h3 className="mt-2 display-md text-ink">
@@ -238,16 +260,11 @@ export function AboutSection() {
             edge cases before the work goes into Figma.
           </p>
 
-          <div className="mt-6 flex flex-wrap gap-2">
+          <ul className="mt-5 grid grid-cols-2 gap-2.5">
             {aiTools.map((tool) => (
-              <span
-                key={tool}
-                className="glass-pill rounded-full px-3 py-1.5 text-xs font-medium text-body"
-              >
-                {tool}
-              </span>
+              <ToolTile key={tool} name={tool} />
             ))}
-          </div>
+          </ul>
 
           <p className="mt-6 border-t border-line/70 pt-5 text-sm leading-relaxed text-muted">
             The tools speed up the work. The product thinking stays mine.
