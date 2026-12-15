@@ -1,6 +1,7 @@
 import { footerNav, site } from "@/lib/site";
 import { SectionLink } from "@/components/site/SectionLink";
 import { CopyEmail } from "@/components/site/CopyEmail";
+import { ThanjavurTime } from "@/components/site/ThanjavurTime";
 
 const details = [
   {
@@ -10,10 +11,10 @@ const details = [
     external: true,
   },
   {
-    label: "Phone",
+    label: "WhatsApp and phone",
     value: site.phone,
-    href: `tel:${site.phoneHref}`,
-    external: false,
+    href: `https://wa.me/${site.phoneHref.replace(/\D/g, "")}`,
+    external: true,
   },
   { label: "Location", value: site.location, href: undefined, external: false },
 ];
@@ -84,8 +85,8 @@ export function Footer() {
             <div className="mt-10 grid gap-8 border-t border-white/10 pt-8 md:mt-12 md:pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.8fr)] lg:items-start lg:gap-16">
               <div>
                 <p className="max-w-md text-sm leading-relaxed text-white/60 md:text-[0.9375rem]">
-                  The fastest way to reach me is email — I usually reply within a
-                  day.
+                  The fastest way to reach me is WhatsApp and Email — I usually
+                  reply within a day.
                 </p>
                 <div className="mt-6">
                   <CopyEmail email={site.email} tone="dark" />
@@ -125,7 +126,7 @@ export function Footer() {
               <p>
                 © {new Date().getFullYear()} {site.name}
               </p>
-              <p>Designed and built by hand.</p>
+              <ThanjavurTime />
             </div>
           </div>
         </div>
