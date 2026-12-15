@@ -2,8 +2,15 @@
 
 import { useState } from "react";
 
-export function CopyEmail({ email }: { email: string }) {
+export function CopyEmail({
+  email,
+  tone = "light",
+}: {
+  email: string;
+  tone?: "light" | "dark";
+}) {
   const [copied, setCopied] = useState(false);
+  const onDark = tone === "dark";
 
   async function copy() {
     try {
@@ -19,14 +26,20 @@ export function CopyEmail({ email }: { email: string }) {
     <div className="flex flex-wrap items-center gap-3">
       <a
         href={`mailto:${email}`}
-        className="display-md break-all text-[clamp(1rem,4.2vw,2rem)] leading-tight text-ink underline-offset-8 hover:text-accent hover:underline"
+        className={`display-md break-all text-[clamp(1rem,4.2vw,2rem)] leading-tight underline-offset-8 hover:underline ${
+          onDark ? "text-white hover:text-accent" : "text-ink hover:text-accent"
+        }`}
       >
         {email}
       </a>
       <button
         type="button"
         onClick={copy}
-        className="hover-lift rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs text-muted transition-all hover:border-ink/25 hover:text-ink"
+        className={`hover-lift rounded-full border px-3.5 py-1.5 text-xs transition-all ${
+          onDark
+            ? "border-white/20 bg-white/5 text-white/60 hover:border-white/40 hover:text-white"
+            : "border-line bg-surface text-muted hover:border-ink/25 hover:text-ink"
+        }`}
         aria-live="polite"
       >
         {copied ? "Copied ✓" : "Copy"}

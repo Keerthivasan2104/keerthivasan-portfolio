@@ -25,10 +25,10 @@ npm run typecheck  # TypeScript only
 | Reusable UI | `components/ui/` |
 | Case-study blocks (`Figure`, `Callout`, `Outcome`…) | `components/case-study/blocks.tsx` |
 | Project panel colours + detail images | `lib/project-theme.ts` |
-| Home, Work, About, Contact sections | `components/sections/` |
+| Home, Work, About sections | `components/sections/` |
 | Home project panels | `components/work/ProjectPanel.tsx` |
 | Floating pill nav + mobile menu + scroll spy | `components/site/Nav.tsx` |
-| Big dark footer / Let’s Connect | `components/site/Footer.tsx` |
+| Contact details + dark footer / Let’s Connect | `components/site/Footer.tsx` |
 | Images | `public/` |
 | Portrait | `public/portrait.jpg` |
 | Case study meta row | `components/case-study/MetaGrid.tsx` |
@@ -43,7 +43,7 @@ The portfolio is one scrolling page at `/` with four anchor sections:
 | Home | `/#home` | Hero, availability, résumé |
 | Work | `/#work` | The two project tiles, linking to full case studies |
 | About | `/#about` | Bio, experience, design skills, systems + AI |
-| Contact | `/#contact` | Copy-email, LinkedIn, phone, location |
+| Contact | `/#contact` | Contact details and links inside the closing footer |
 
 Old links still work: `/work`, `/about`, and `/contact` permanently redirect
 to their matching sections. The full case studies stay at `/work/iot` and
