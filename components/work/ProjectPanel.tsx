@@ -16,7 +16,7 @@ export function ProjectPanel({
       ? { src: study.cover, width: 1600, height: 889 }
       : theme.detail) ?? { src: "", width: 1600, height: 889 };
 
-  const pills = [...study.tags, study.role, study.year].filter(Boolean);
+  const pills = [...study.tags, study.role].filter(Boolean);
 
   return (
     <Link
