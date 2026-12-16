@@ -1,6 +1,8 @@
 export type ProjectTheme = {
   /** Solid panel / hero colour. */
   panel: string;
+  /** Deeper shade of the panel colour, used for the card frame. */
+  frame: string;
   /** Primary text on the panel. */
   ink: string;
   /** Secondary text on the panel. */
@@ -13,6 +15,7 @@ const themes: Record<string, ProjectTheme> = {
   iot: {
     // Sampled from the IoT cover's teal background.
     panel: "#2885a7",
+    frame: "#1c5a72",
     ink: "#ffffff",
     soft: "rgba(255, 255, 255, 0.85)",
     detail: {
@@ -24,6 +27,7 @@ const themes: Record<string, ProjectTheme> = {
   pos: {
     // Sampled from the POS cover's green background.
     panel: "#2c7b59",
+    frame: "#1f533d",
     ink: "#ffffff",
     soft: "rgba(255, 255, 255, 0.85)",
     detail: {
@@ -36,6 +40,7 @@ const themes: Record<string, ProjectTheme> = {
 
 const fallback: ProjectTheme = {
   panel: "#0b0b0c",
+  frame: "#000000",
   ink: "#ffffff",
   soft: "rgba(255, 255, 255, 0.66)",
   detail: null,
