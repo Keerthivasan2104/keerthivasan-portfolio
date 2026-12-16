@@ -7,6 +7,7 @@ import { site } from "@/lib/site";
 import { MetaGrid } from "@/components/case-study/MetaGrid";
 import { Mdx } from "@/components/case-study/Mdx";
 import { NextProject } from "@/components/case-study/NextProject";
+import { IotCaseStudy } from "@/components/case-study/iot/IotCaseStudy";
 import { SectionLink } from "@/components/site/SectionLink";
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -40,6 +41,11 @@ export default async function CaseStudyPage({ params }: PageProps) {
   if (!study) notFound();
 
   const next = getNextCaseStudy(slug);
+
+  if (study.meta.slug === "iot") {
+    return <IotCaseStudy study={study.meta} next={next} />;
+  }
+
   const theme = getProjectTheme(study.meta.slug);
 
   return (
